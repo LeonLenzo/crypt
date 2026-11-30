@@ -39,6 +39,8 @@ HOST_CDS_MANIFEST = RELEASE / "02_reference/data/raw/host_cds_manifest.tsv"
 
 # ── 01_cohort: the runs themselves ──────────────────────────────────────────────────────────
 COHORT = RELEASE / "01_cohort/data/outputs/supp_data_s2_cohort.tsv"
+READS = RELEASE / "01_cohort/raw/reads"          # one directory per BioProject, on Lustre
+READS_MANIFEST = RELEASE / "01_cohort/data/raw/reads_manifest.tsv"
 
 # CDS as 02_reference stores it. One directory per accession on scratch; the same tree is in
 # the db1p library backup on Acacia, which is where it comes from if scratch has been purged.

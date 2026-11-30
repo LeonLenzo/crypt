@@ -253,6 +253,25 @@ toward species-unique totals; what a short transcript cannot do is add a gene to
 statistic. One rule applied uniformly beats a per-species judgement about references that do not
 exist.
 
+#### What the loop actually settled, 2026-11-30
+
+Two rounds and it converged. One pick moved for real: *P. lingam* off the 2010 JN3 scaffold
+assembly (1,002 bp median, 17.7% short) onto a 2022 one (1,071 bp, 9.6%), which passes. Three
+hit the two-failure cap and kept their best-ranked assembly with `no_better_annotation` named:
+*A. lentis* (0.138 short on the substitute), *P. nodorum* (0.142), and *P. coronata*.
+
+**The *P. coronata* result is the one worth keeping.** Its substitute came back at 0.330
+duplication against the original's 0.314, so both *f. sp. avenae* assemblies carry a third of
+their loci twice. That is a phased dikaryon, not a bad annotation, and it settles the question
+by measurement: no choice of reference fixes it, exactly as no choice of reference fixes
+*P. nodorum*. *P. hordei* (0.086) and *P. striiformis* (0.051) carry a milder version.
+
+So the rusts need the same shape of answer the host needs: collapse loci that cannot be
+distinguished within a species before counting gene breadth, which is the connected-components
+mechanism already decided for wheat homoeologues. **One mechanism serving both is the obvious
+move and it is not built**; it is a design change rather than a threshold, and the breadth floor
+handles the short-ORF half of the problem in the meantime.
+
 ### Presence, before function
 
 The three facts the old module defined still stand, read off alignments rather than an EM:

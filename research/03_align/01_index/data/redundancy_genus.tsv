@@ -137,20 +137,20 @@ GCA_001702395.2	Diaporthe helianthi		Diaporthales	Sordariomycetes	13138	1194	0.0
 GCA_023242295.1	Diaporthe ilicicola		Diaporthales	Sordariomycetes	12061	1227	0.027	17.8	0.000	0	order	Diaporthales	9	1194	0.034	0.000	ok	
 GCA_021399435.1	Diaporthe sp. PMI_573	gene_count_outlier	Diaporthales	Sordariomycetes	22971	1062	0.051	29.4	0.038	21	order	Diaporthales	9	1200	0.027	0.000	ok	
 GCA_042826995.1	Diaporthe vaccinii		Diaporthales	Sordariomycetes	21672	1215	0.039	31.3	0.246	16	order	Diaporthales	9	1194	0.027	0.000	duplicated_loci	flag
-GCA_027946445.1	Ascochyta clinopodiicola		Pleosporales	Dothideomycetes	10063	1209	0.026	14.5	0.000	0	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_022607105.2	Ascochyta lentis		Pleosporales	Dothideomycetes	14272	1044	0.140	17.8	0.018	11	order	Pleosporales	77	1209	0.033	0.000	short_orf_heavy	substitute
-GCA_004011695.2	Ascochyta rabiei		Pleosporales	Dothideomycetes	12060	1176	0.049	16.9	0.025	7	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_010094145.1	Didymella exigua		Pleosporales	Dothideomycetes	12384	1050	0.082	15.8	0.001	1	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_027946415.1	Didymella glomerata		Pleosporales	Dothideomycetes	10617	1206	0.023	15.3	0.000	0	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_011058895.1	Didymella heteroderae		Pleosporales	Dothideomycetes	11640	1200	0.026	16.7	0.000	0	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_011058865.1	Didymella keratinophila		Pleosporales	Dothideomycetes	11880	1161	0.030	16.8	0.000	0	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_039634465.1	Didymella pinodella		Pleosporales	Dothideomycetes	12356	1224	0.038	17.6	0.006	17	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_022225945.2	Didymella pomorum		Pleosporales	Dothideomycetes	10116	1233	0.024	14.8	0.000	0	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_027946495.1	Didymella sp. IMI 355093		Pleosporales	Dothideomycetes	9757	1227	0.022	14.2	0.000	0	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_019721275.1	Epicoccum nigrum		Pleosporales	Dothideomycetes	10313	1191	0.022	14.8	0.000	0	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_040893085.1	Epicoccum sorghinum		Pleosporales	Dothideomycetes	12412	1245	0.033	18.1	0.009	1	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_021642125.2	Nothophoma quercina		Pleosporales	Dothideomycetes	9970	1200	0.022	14.2	0.000	0	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_010015565.1	Dissoconium aciculare		Mycosphaerellales	Dothideomycetes	10297	1047	0.052	13.5	0.001	1	class	Dothideomycetes	107	1209	0.030	0.000	ok	
+GCA_027946445.1	Ascochyta clinopodiicola		Pleosporales	Dothideomycetes	10063	1209	0.026	14.5	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_022607105.2	Ascochyta lentis		Pleosporales	Dothideomycetes	14272	1044	0.140	17.8	0.018	11	order	Pleosporales	80	1206	0.034	0.000	short_orf_heavy	substitute
+GCA_004011695.2	Ascochyta rabiei		Pleosporales	Dothideomycetes	12060	1176	0.049	16.9	0.025	7	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_010094145.1	Didymella exigua		Pleosporales	Dothideomycetes	12384	1050	0.082	15.8	0.001	1	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_027946415.1	Didymella glomerata		Pleosporales	Dothideomycetes	10617	1206	0.023	15.3	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_011058895.1	Didymella heteroderae		Pleosporales	Dothideomycetes	11640	1200	0.026	16.7	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_011058865.1	Didymella keratinophila		Pleosporales	Dothideomycetes	11880	1161	0.030	16.8	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_039634465.1	Didymella pinodella		Pleosporales	Dothideomycetes	12356	1224	0.038	17.6	0.006	17	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_022225945.2	Didymella pomorum		Pleosporales	Dothideomycetes	10116	1233	0.024	14.8	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_027946495.1	Didymella sp. IMI 355093		Pleosporales	Dothideomycetes	9757	1227	0.022	14.2	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_019721275.1	Epicoccum nigrum		Pleosporales	Dothideomycetes	10313	1191	0.022	14.8	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_040893085.1	Epicoccum sorghinum		Pleosporales	Dothideomycetes	12412	1245	0.033	18.1	0.009	1	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_021642125.2	Nothophoma quercina		Pleosporales	Dothideomycetes	9970	1200	0.022	14.2	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_010015565.1	Dissoconium aciculare		Mycosphaerellales	Dothideomycetes	10297	1047	0.052	13.5	0.001	1	class	Dothideomycetes	110	1206	0.031	0.000	ok	
 GCA_905067625.1	Blumeria graminis		Helotiales	Leotiomycetes	7956	1009	0.141	10.3	0.057	17	order	Helotiales	22	1173	0.056	0.001	ok	
 GCA_000151065.3	Blumeria hordei		Helotiales	Leotiomycetes	6495	1173	0.027	9.4	0.003	1	order	Helotiales	22	1168	0.059	0.001	ok	
 GCA_019201745.1	Filobasidium floriforme		Filobasidiales	Tremellomycetes	7226	1296	0.029	11.2	0.000	1	order	Filobasidiales	8	1258	0.030	0.009	ok	
@@ -162,10 +162,10 @@ GCA_030039255.1	Naganishia friedmannii		Filobasidiales	Tremellomycetes	7205	1296
 GCA_013423385.1	Naganishia liquefaciens		Filobasidiales	Tremellomycetes	6883	1335	0.029	11.2	0.001	2	order	Filobasidiales	8	1258	0.030	0.009	ok	
 GCA_030039215.1	Naganishia onofrii		Filobasidiales	Tremellomycetes	6962	1197	0.038	10.5	0.006	4	order	Filobasidiales	8	1293	0.029	0.009	ok	
 GCA_030039245.1	Naganishia vaughanmartiniae		Filobasidiales	Tremellomycetes	6621	1203	0.035	10.1	0.004	3	order	Filobasidiales	8	1293	0.029	0.009	ok	
-GCA_022343325.1	Plenodomus biglobosus		Pleosporales	Dothideomycetes	12183	1080	0.090	16.0	0.000	1	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_025504975.1	Plenodomus lindquistii		Pleosporales	Dothideomycetes	13481	1170	0.037	18.7	0.045	36	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_000230375.1	Plenodomus lingam		Pleosporales	Dothideomycetes	12609	1002	0.177	15.9	0.000	1	order	Pleosporales	77	1209	0.033	0.000	short_orf_heavy	substitute
-GCA_010093695.1	Plenodomus tracheiphilus		Pleosporales	Dothideomycetes	13205	1086	0.059	17.5	0.002	2	order	Pleosporales	77	1209	0.033	0.000	ok	
+GCA_022343325.1	Plenodomus biglobosus		Pleosporales	Dothideomycetes	12183	1080	0.090	16.0	0.000	1	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_025504975.1	Plenodomus lindquistii		Pleosporales	Dothideomycetes	13481	1170	0.037	18.7	0.045	36	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_000230375.1	Plenodomus lingam		Pleosporales	Dothideomycetes	12609	1002	0.177	15.9	0.000	1	order	Pleosporales	80	1206	0.034	0.000	short_orf_heavy	substitute
+GCA_010093695.1	Plenodomus tracheiphilus		Pleosporales	Dothideomycetes	13205	1086	0.059	17.5	0.002	2	order	Pleosporales	80	1206	0.034	0.000	ok	
 GCA_029542905.1	Malassezia arunalokei		Malasseziales	Malasseziomycetes	3786	1293	0.024	5.9	0.001	1	order	Malasseziales	16	1315	0.024	0.001	ok	
 GCA_029542985.1	Malassezia brasiliensis		Malasseziales	Malasseziomycetes	3911	1347	0.023	6.5	0.000	0	order	Malasseziales	16	1310	0.024	0.001	ok	
 GCA_029542885.1	Malassezia caprae		Malasseziales	Malasseziomycetes	3561	1311	0.024	5.7	0.002	2	order	Malasseziales	16	1314	0.024	0.001	ok	
@@ -187,9 +187,9 @@ GCA_001566295.1	Microdochium bolleyi		Xylariales	Sordariomycetes	13165	1131	0.06
 GCA_977970195.2	Microdochium majus		Xylariales	Sordariomycetes	11432	1243	0.039	16.8	0.011	23	class	Sordariomycetes	167	1233	0.031	0.000	ok	
 GCA_026745475.1	Microdochium nivale		Xylariales	Sordariomycetes	11788	1257	0.033	17.3	0.000	0	class	Sordariomycetes	167	1233	0.031	0.000	ok	
 GCA_020744255.1	Microdochium trichocladiopsis		Xylariales	Sordariomycetes	16023	1098	0.046	21.3	0.020	6	class	Sordariomycetes	167	1236	0.031	0.000	ok	
-GCA_900074925.1	Ramularia collo-cygni		Mycosphaerellales	Dothideomycetes	11622	1146	0.038	16.2	0.005	2	class	Dothideomycetes	107	1209	0.030	0.000	ok	
-GCA_000966595.1	Zymoseptoria brevis		Mycosphaerellales	Dothideomycetes	10566	1194	0.024	15.5	0.000	0	class	Dothideomycetes	107	1209	0.031	0.000	ok	
-GCA_900184105.1	Zymoseptoria tritici		Mycosphaerellales	Dothideomycetes	11991	1137	0.037	16.8	0.001	2	class	Dothideomycetes	107	1209	0.030	0.000	ok	
+GCA_900074925.1	Ramularia collo-cygni		Mycosphaerellales	Dothideomycetes	11622	1146	0.038	16.2	0.005	2	class	Dothideomycetes	110	1206	0.031	0.000	ok	
+GCA_000966595.1	Zymoseptoria brevis		Mycosphaerellales	Dothideomycetes	10566	1194	0.024	15.5	0.000	0	class	Dothideomycetes	110	1206	0.032	0.000	ok	
+GCA_900184105.1	Zymoseptoria tritici		Mycosphaerellales	Dothideomycetes	11991	1137	0.037	16.8	0.001	2	class	Dothideomycetes	110	1206	0.031	0.000	ok	
 GCA_020744375.1	Dactylonectria estremocensis		Hypocreales	Sordariomycetes	19198	1122	0.039	26.1	0.018	8	order	Hypocreales	145	1236	0.030	0.000	ok	
 GCA_020744425.1	Dactylonectria macrodidyma		Hypocreales	Sordariomycetes	21303	1137	0.041	28.9	0.020	7	order	Hypocreales	145	1236	0.030	0.000	ok	
 GCA_017657135.1	Fusarium acaciae-mearnsii		Hypocreales	Sordariomycetes	12689	1245	0.042	18.7	0.000	0	order	Hypocreales	145	1236	0.030	0.000	ok	
@@ -330,67 +330,67 @@ GCA_045529365.1	Neonectria candida		Hypocreales	Sordariomycetes	14850	1264	0.038
 GCA_001306435.1	Neonectria ditissima		Hypocreales	Sordariomycetes	12711	1302	0.020	19.8	0.000	2	order	Hypocreales	145	1236	0.030	0.000	ok	
 GCA_037954305.1	Neonectria magnoliae		Hypocreales	Sordariomycetes	12394	1167	0.034	17.5	0.000	0	order	Hypocreales	145	1236	0.030	0.000	ok	
 GCA_037954315.1	Neonectria punicea		Hypocreales	Sordariomycetes	13207	1209	0.028	19.1	0.000	0	order	Hypocreales	145	1236	0.030	0.000	ok	
-GCA_010094095.1	Ampelomyces quisqualis		Pleosporales	Dothideomycetes	11147	1071	0.071	14.8	0.000	0	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_022559985.1	Parastagonospora avenae		Pleosporales	Dothideomycetes	13992	1143	0.049	19.2	0.000	0	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_016801405.1	Parastagonospora nodorum		Pleosporales	Dothideomycetes	17761	933	0.158	20.6	0.009	4	order	Pleosporales	77	1209	0.033	0.000	short_orf_heavy	substitute
-GCA_001642055.1	Alternaria alternata	species_bimodal	Pleosporales	Dothideomycetes	13466	1149	0.039	18.5	0.000	3	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_004154815.1	Alternaria arborescens		Pleosporales	Dothideomycetes	12852	1176	0.049	18.0	0.000	1	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_024043155.1	Alternaria arbusti		Pleosporales	Dothideomycetes	11721	1185	0.023	16.6	0.000	0	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_907166805.1	Alternaria atra		Pleosporales	Dothideomycetes	12227	1245	0.022	18.3	0.054	1	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_036768465.1	Alternaria brassicae		Pleosporales	Dothideomycetes	13222	1236	0.033	19.2	0.002	3	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_059186605.1	Alternaria brassicicola		Pleosporales	Dothideomycetes	9763	1215	0.026	14.3	0.012	3	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_951284595.1	Alternaria burnsii		Pleosporales	Dothideomycetes	13345	1224	0.031	19.1	0.013	1	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_060574935.1	Alternaria chartarum		Pleosporales	Dothideomycetes	14160	1191	0.040	19.8	0.000	0	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_024043145.1	Alternaria conjuncta		Pleosporales	Dothideomycetes	11648	1197	0.024	16.6	0.000	0	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_001950455.1	Alternaria consortialis		Pleosporales	Dothideomycetes	12709	1203	0.042	18.1	0.001	3	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_042100115.1	Alternaria dauci		Pleosporales	Dothideomycetes	10026	1275	0.022	15.1	0.008	33	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_023757985.1	Alternaria ethzedia		Pleosporales	Dothideomycetes	10985	1245	0.019	16.3	0.000	0	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_004156025.2	Alternaria gaisen		Pleosporales	Dothideomycetes	13201	1182	0.047	18.5	0.009	7	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_023758085.1	Alternaria hordeiaustralica		Pleosporales	Dothideomycetes	11036	1221	0.020	16.0	0.000	0	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_024043165.1	Alternaria incomplexa		Pleosporales	Dothideomycetes	10979	1206	0.022	15.9	0.000	0	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_024043175.1	Alternaria infectoria		Pleosporales	Dothideomycetes	10982	1215	0.017	16.1	0.000	0	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_019059555.1	Alternaria longipes		Pleosporales	Dothideomycetes	14824	1200	0.037	20.9	0.021	11	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_023757995.1	Alternaria metachromatica		Pleosporales	Dothideomycetes	11000	1212	0.020	16.0	0.000	0	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_023758075.1	Alternaria novae-zelandiae		Pleosporales	Dothideomycetes	10919	1242	0.018	16.2	0.000	0	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_040583965.1	Alternaria oregonensis		Pleosporales	Dothideomycetes	13562	1200	0.035	19.2	0.000	0	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_019702505.1	Alternaria panax		Pleosporales	Dothideomycetes	11837	1200	0.028	17.4	0.023	51	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_024291825.1	Alternaria postmessia		Pleosporales	Dothideomycetes	11632	1233	0.019	17.1	0.000	0	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_024043135.1	Alternaria rosae		Pleosporales	Dothideomycetes	11226	1191	0.023	16.1	0.000	0	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_002952155.1	Alternaria solani		Pleosporales	Dothideomycetes	12317	1230	0.035	17.8	0.000	0	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_023758125.1	Alternaria sp. Ai002NY15		Pleosporales	Dothideomycetes	11042	1209	0.018	16.0	0.000	0	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_023758005.1	Alternaria sp. BMP 0032		Pleosporales	Dothideomycetes	10997	1218	0.018	16.0	0.000	0	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_023758145.1	Alternaria sp. BMP 2799		Pleosporales	Dothideomycetes	11051	1212	0.020	16.0	0.000	0	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_003574525.1	Alternaria sp. MG1		Pleosporales	Dothideomycetes	13440	1119	0.032	18.1	0.000	3	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_966192485.1	Alternaria sp. RS040		Pleosporales	Dothideomycetes	11601	1227	0.020	16.9	0.000	1	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_004156015.1	Alternaria tenuissima		Pleosporales	Dothideomycetes	13164	1182	0.046	18.5	0.001	1	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_023758025.1	Alternaria triticimaculans		Pleosporales	Dothideomycetes	10994	1251	0.017	16.3	0.000	0	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_040583995.1	Alternaria triticina		Pleosporales	Dothideomycetes	13438	1203	0.033	19.0	0.000	0	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_023758065.1	Alternaria ventricosa		Pleosporales	Dothideomycetes	10954	1212	0.020	15.9	0.000	0	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_023758015.1	Alternaria viburni		Pleosporales	Dothideomycetes	11747	1191	0.024	16.7	0.000	0	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_026262445.1	Bipolaris bicolor		Pleosporales	Dothideomycetes	11660	1248	0.039	17.1	0.011	6	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_035078755.1	Bipolaris gigantea		Pleosporales	Dothideomycetes	9965	1215	0.040	14.2	0.028	5	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_028564845.1	Bipolaris maydis		Pleosporales	Dothideomycetes	11726	1230	0.039	17.9	0.087	9	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_000523455.1	Bipolaris oryzae		Pleosporales	Dothideomycetes	12002	1117	0.076	16.1	0.000	1	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_055773965.2	Bipolaris sivanesaniana		Pleosporales	Dothideomycetes	10205	1254	0.024	15.2	0.003	5	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_000338995.1	Bipolaris sorokiniana		Pleosporales	Dothideomycetes	12214	1104	0.079	16.3	0.007	11	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_000527765.2	Bipolaris victoriae		Pleosporales	Dothideomycetes	11586	1248	0.039	17.0	0.003	6	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_000523435.1	Bipolaris zeicola		Pleosporales	Dothideomycetes	12853	1059	0.112	16.5	0.000	1	order	Pleosporales	77	1209	0.033	0.000	short_orf_heavy	flag
-GCA_059054275.1	Curvularia cactivora		Pleosporales	Dothideomycetes	8905	1248	0.024	13.3	0.000	0	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_023920165.1	Curvularia clavata		Pleosporales	Dothideomycetes	10170	1347	0.018	16.7	0.005	14	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_020744315.1	Curvularia eragrostidis		Pleosporales	Dothideomycetes	13032	1191	0.036	18.4	0.000	0	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_002982235.1	Curvularia geniculata		Pleosporales	Dothideomycetes	11520	1260	0.037	17.0	0.000	0	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_026262405.1	Curvularia hawaiiensis		Pleosporales	Dothideomycetes	10955	1251	0.038	16.0	0.016	2	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_011058905.1	Curvularia kusanoi		Pleosporales	Dothideomycetes	11490	1233	0.020	16.9	0.000	0	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_005212705.1	Curvularia lunata		Pleosporales	Dothideomycetes	11517	1260	0.037	17.0	0.000	0	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_000817285.1	Curvularia papendorfii		Pleosporales	Dothideomycetes	11427	1221	0.040	16.3	0.006	1	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_026262435.1	Curvularia spicifera		Pleosporales	Dothideomycetes	11435	1248	0.041	16.8	0.002	9	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_012365135.1	Pyrenophora graminea		Pleosporales	Dothideomycetes	10919	1182	0.057	15.4	0.001	1	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_000465215.2	Pyrenophora seminiperda		Pleosporales	Dothideomycetes	8698	1197	0.071	13.0	0.000	0	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_006112615.1	Pyrenophora teres		Pleosporales	Dothideomycetes	10654	1206	0.031	16.2	0.007	5	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_022813065.1	Pyrenophora tritici-repentis		Pleosporales	Dothideomycetes	12851	1164	0.058	18.1	0.028	16	order	Pleosporales	77	1209	0.033	0.000	ok	
-GCA_059628595.1	Stemphylium eturmiunum		Pleosporales	Dothideomycetes	14282	1248	0.038	22.3	0.081	122	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_003268315.2	Stemphylium lycopersici		Pleosporales	Dothideomycetes	12365	1221	0.030	17.7	0.026	3	order	Pleosporales	77	1206	0.033	0.000	ok	
-GCA_055672515.1	Stemphylium vesicarium		Pleosporales	Dothideomycetes	14689	1248	0.038	23.0	0.104	107	order	Pleosporales	77	1206	0.033	0.000	duplicated_loci	flag
+GCA_010094095.1	Ampelomyces quisqualis		Pleosporales	Dothideomycetes	11147	1071	0.071	14.8	0.000	0	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_022559985.1	Parastagonospora avenae		Pleosporales	Dothideomycetes	13992	1143	0.049	19.2	0.000	0	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_016801405.1	Parastagonospora nodorum		Pleosporales	Dothideomycetes	17761	933	0.158	20.6	0.009	4	order	Pleosporales	80	1206	0.034	0.000	short_orf_heavy	substitute
+GCA_001642055.1	Alternaria alternata	species_bimodal	Pleosporales	Dothideomycetes	13466	1149	0.039	18.5	0.000	3	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_004154815.1	Alternaria arborescens		Pleosporales	Dothideomycetes	12852	1176	0.049	18.0	0.000	1	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_024043155.1	Alternaria arbusti		Pleosporales	Dothideomycetes	11721	1185	0.023	16.6	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_907166805.1	Alternaria atra		Pleosporales	Dothideomycetes	12227	1245	0.022	18.3	0.054	1	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_036768465.1	Alternaria brassicae		Pleosporales	Dothideomycetes	13222	1236	0.033	19.2	0.002	3	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_059186605.1	Alternaria brassicicola		Pleosporales	Dothideomycetes	9763	1215	0.026	14.3	0.012	3	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_951284595.1	Alternaria burnsii		Pleosporales	Dothideomycetes	13345	1224	0.031	19.1	0.013	1	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_060574935.1	Alternaria chartarum		Pleosporales	Dothideomycetes	14160	1191	0.040	19.8	0.000	0	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_024043145.1	Alternaria conjuncta		Pleosporales	Dothideomycetes	11648	1197	0.024	16.6	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_001950455.1	Alternaria consortialis		Pleosporales	Dothideomycetes	12709	1203	0.042	18.1	0.001	3	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_042100115.1	Alternaria dauci		Pleosporales	Dothideomycetes	10026	1275	0.022	15.1	0.008	33	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_023757985.1	Alternaria ethzedia		Pleosporales	Dothideomycetes	10985	1245	0.019	16.3	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_004156025.2	Alternaria gaisen		Pleosporales	Dothideomycetes	13201	1182	0.047	18.5	0.009	7	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_023758085.1	Alternaria hordeiaustralica		Pleosporales	Dothideomycetes	11036	1221	0.020	16.0	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_024043165.1	Alternaria incomplexa		Pleosporales	Dothideomycetes	10979	1206	0.022	15.9	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_024043175.1	Alternaria infectoria		Pleosporales	Dothideomycetes	10982	1215	0.017	16.1	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_019059555.1	Alternaria longipes		Pleosporales	Dothideomycetes	14824	1200	0.037	20.9	0.021	11	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_023757995.1	Alternaria metachromatica		Pleosporales	Dothideomycetes	11000	1212	0.020	16.0	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_023758075.1	Alternaria novae-zelandiae		Pleosporales	Dothideomycetes	10919	1242	0.018	16.2	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_040583965.1	Alternaria oregonensis		Pleosporales	Dothideomycetes	13562	1200	0.035	19.2	0.000	0	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_019702505.1	Alternaria panax		Pleosporales	Dothideomycetes	11837	1200	0.028	17.4	0.023	51	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_024291825.1	Alternaria postmessia		Pleosporales	Dothideomycetes	11632	1233	0.019	17.1	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_024043135.1	Alternaria rosae		Pleosporales	Dothideomycetes	11226	1191	0.023	16.1	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_002952155.1	Alternaria solani		Pleosporales	Dothideomycetes	12317	1230	0.035	17.8	0.000	0	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_023758125.1	Alternaria sp. Ai002NY15		Pleosporales	Dothideomycetes	11042	1209	0.018	16.0	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_023758005.1	Alternaria sp. BMP 0032		Pleosporales	Dothideomycetes	10997	1218	0.018	16.0	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_023758145.1	Alternaria sp. BMP 2799		Pleosporales	Dothideomycetes	11051	1212	0.020	16.0	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_003574525.1	Alternaria sp. MG1		Pleosporales	Dothideomycetes	13440	1119	0.032	18.1	0.000	3	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_966192485.1	Alternaria sp. RS040		Pleosporales	Dothideomycetes	11601	1227	0.020	16.9	0.000	1	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_004156015.1	Alternaria tenuissima		Pleosporales	Dothideomycetes	13164	1182	0.046	18.5	0.001	1	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_023758025.1	Alternaria triticimaculans		Pleosporales	Dothideomycetes	10994	1251	0.017	16.3	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_040583995.1	Alternaria triticina		Pleosporales	Dothideomycetes	13438	1203	0.033	19.0	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_023758065.1	Alternaria ventricosa		Pleosporales	Dothideomycetes	10954	1212	0.020	15.9	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_023758015.1	Alternaria viburni		Pleosporales	Dothideomycetes	11747	1191	0.024	16.7	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_026262445.1	Bipolaris bicolor		Pleosporales	Dothideomycetes	11660	1248	0.039	17.1	0.011	6	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_035078755.1	Bipolaris gigantea		Pleosporales	Dothideomycetes	9965	1215	0.040	14.2	0.028	5	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_028564845.1	Bipolaris maydis		Pleosporales	Dothideomycetes	11726	1230	0.039	17.9	0.087	9	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_000523455.1	Bipolaris oryzae		Pleosporales	Dothideomycetes	12002	1117	0.076	16.1	0.000	1	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_055773965.2	Bipolaris sivanesaniana		Pleosporales	Dothideomycetes	10205	1254	0.024	15.2	0.003	5	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_000338995.1	Bipolaris sorokiniana		Pleosporales	Dothideomycetes	12214	1104	0.079	16.3	0.007	11	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_000527765.2	Bipolaris victoriae		Pleosporales	Dothideomycetes	11586	1248	0.039	17.0	0.003	6	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_000523435.1	Bipolaris zeicola		Pleosporales	Dothideomycetes	12853	1059	0.112	16.5	0.000	1	order	Pleosporales	80	1206	0.034	0.000	short_orf_heavy	flag
+GCA_059054275.1	Curvularia cactivora		Pleosporales	Dothideomycetes	8905	1248	0.024	13.3	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_023920165.1	Curvularia clavata		Pleosporales	Dothideomycetes	10170	1347	0.018	16.7	0.005	14	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_020744315.1	Curvularia eragrostidis		Pleosporales	Dothideomycetes	13032	1191	0.036	18.4	0.000	0	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_002982235.1	Curvularia geniculata		Pleosporales	Dothideomycetes	11520	1260	0.037	17.0	0.000	0	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_026262405.1	Curvularia hawaiiensis		Pleosporales	Dothideomycetes	10955	1251	0.038	16.0	0.016	2	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_011058905.1	Curvularia kusanoi		Pleosporales	Dothideomycetes	11490	1233	0.020	16.9	0.000	0	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_005212705.1	Curvularia lunata		Pleosporales	Dothideomycetes	11517	1260	0.037	17.0	0.000	0	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_000817285.1	Curvularia papendorfii		Pleosporales	Dothideomycetes	11427	1221	0.040	16.3	0.006	1	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_026262435.1	Curvularia spicifera		Pleosporales	Dothideomycetes	11435	1248	0.041	16.8	0.002	9	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_012365135.1	Pyrenophora graminea		Pleosporales	Dothideomycetes	10919	1182	0.057	15.4	0.001	1	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_000465215.2	Pyrenophora seminiperda		Pleosporales	Dothideomycetes	8698	1197	0.071	13.0	0.000	0	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_006112615.1	Pyrenophora teres		Pleosporales	Dothideomycetes	10654	1206	0.031	16.2	0.007	5	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_022813065.1	Pyrenophora tritici-repentis		Pleosporales	Dothideomycetes	12851	1164	0.058	18.1	0.028	16	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_059628595.1	Stemphylium eturmiunum		Pleosporales	Dothideomycetes	14282	1248	0.038	22.3	0.081	122	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_003268315.2	Stemphylium lycopersici		Pleosporales	Dothideomycetes	12365	1221	0.030	17.7	0.026	3	order	Pleosporales	80	1206	0.035	0.000	ok	
+GCA_055672515.1	Stemphylium vesicarium		Pleosporales	Dothideomycetes	14689	1248	0.038	23.0	0.104	107	order	Pleosporales	80	1206	0.034	0.000	duplicated_loci	flag
 GCA_030347535.1	Cadophora gregata		Helotiales	Leotiomycetes	15667	1149	0.032	21.6	0.033	15	order	Helotiales	22	1173	0.059	0.001	ok	
 GCA_017365405.1	Cadophora malorum		Helotiales	Leotiomycetes	16400	1161	0.036	22.8	0.000	0	order	Helotiales	22	1173	0.059	0.001	ok	
 GCA_003073865.1	Cadophora sp. DSE1049		Helotiales	Leotiomycetes	22762	1014	0.064	27.9	0.001	1	order	Helotiales	22	1173	0.056	0.001	ok	
@@ -403,13 +403,13 @@ GCA_900074895.1	Rhynchosporium secalis		Helotiales	Leotiomycetes	13145	1023	0.10
 GCA_000182895.1	Coprinopsis cinerea		Agaricales	Agaricomycetes	13356	1131	0.056	18.5	0.003	6	absolute	Agaricales	0	1142	0.050	0.060	ok	
 GCA_004369085.1	Coprinopsis marcescibilis		Agaricales	Agaricomycetes	14628	1029	0.065	18.8	0.003	2	absolute	Agaricales	0	1142	0.050	0.060	ok	
 GCA_020736565.1	Coprinopsis sp. MPI-PUGE-AT-0042	gene_count_outlier	Agaricales	Agaricomycetes	27371	1008	0.045	33.8	0.032	7	absolute	Agaricales	0	1142	0.050	0.060	ok	
-GCA_019395275.1	Puccinia brachypodii		Pucciniales	Pucciniomycetes	12224	1014	0.074	16.0	0.001	1	order	Pucciniales	6	844	0.106	0.068	ok	
-GCA_002873125.1	Puccinia coronata	gene_count_outlier	Pucciniales	Pucciniomycetes	26323	831	0.100	29.9	0.314	17	order	Pucciniales	6	909	0.096	0.033	duplicated_loci	substitute
-GCA_008522505.1	Puccinia graminis	species_bimodal	Pucciniales	Pucciniomycetes	37843	765	0.148	40.7	0.095	9	order	Pucciniales	6	909	0.090	0.033	ok	
-GCA_062009385.1	Puccinia hordei		Pucciniales	Pucciniomycetes	18659	1323	0.040	32.9	0.086	54	order	Pucciniales	6	844	0.106	0.033	ok	
-GCA_001263375.1	Puccinia sorghi		Pucciniales	Pucciniomycetes	21078	795	0.137	22.4	0.005	1	order	Pucciniales	6	909	0.090	0.068	ok	
-GCA_025169535.1	Puccinia striiformis		Pucciniales	Pucciniomycetes	17088	960	0.080	21.5	0.051	7	order	Pucciniales	6	844	0.106	0.050	ok	
-GCA_026914185.2	Puccinia triticina	species_bimodal	Pucciniales	Pucciniomycetes	16560	858	0.112	18.7	0.015	8	order	Pucciniales	6	895	0.090	0.068	ok	
+GCA_019395275.1	Puccinia brachypodii		Pucciniales	Pucciniomycetes	12224	1014	0.074	16.0	0.001	1	order	Pucciniales	7	831	0.105	0.086	ok	
+GCA_002873125.1	Puccinia coronata	gene_count_outlier	Pucciniales	Pucciniomycetes	26323	831	0.100	29.9	0.314	17	order	Pucciniales	7	858	0.105	0.051	duplicated_loci	substitute
+GCA_008522505.1	Puccinia graminis	species_bimodal	Pucciniales	Pucciniomycetes	37843	765	0.148	40.7	0.095	9	order	Pucciniales	7	858	0.100	0.051	ok	
+GCA_062009385.1	Puccinia hordei		Pucciniales	Pucciniomycetes	18659	1323	0.040	32.9	0.086	54	order	Pucciniales	7	831	0.105	0.051	ok	
+GCA_001263375.1	Puccinia sorghi		Pucciniales	Pucciniomycetes	21078	795	0.137	22.4	0.005	1	order	Pucciniales	7	858	0.100	0.086	ok	
+GCA_025169535.1	Puccinia striiformis		Pucciniales	Pucciniomycetes	17088	960	0.080	21.5	0.051	7	order	Pucciniales	7	831	0.105	0.086	ok	
+GCA_026914185.2	Puccinia triticina	species_bimodal	Pucciniales	Pucciniomycetes	16560	858	0.112	18.7	0.015	8	order	Pucciniales	7	831	0.100	0.086	ok	
 GCA_015251385.1	Aureobasidium aubasidani		Dothideales	Dothideomycetes	10978	1206	0.024	16.1	0.064	3	order	Dothideales	15	1167	0.029	0.000	ok	
 GCA_000721775.1	Aureobasidium melanogenum	gene_count_outlier;species_bimodal	Dothideales	Dothideomycetes	10584	1116	0.033	14.1	0.000	0	order	Dothideales	15	1173	0.028	0.000	ok	
 GCA_903819665.1	Aureobasidium musti		Dothideales	Dothideomycetes	10300	1158	0.043	14.3	0.002	4	order	Dothideales	15	1173	0.028	0.000	ok	
@@ -480,3 +480,7 @@ GCA_056320075.1	Wallemia canadensis		Wallemiales	Wallemiomycetes	5087	1101	0.031
 GCA_004918325.1	Wallemia hederae		Wallemiales	Wallemiomycetes	4115	1275	0.029	6.9	0.000	0	absolute	Wallemiales	0	1142	0.050	0.060	ok	
 GCA_000400465.1	Wallemia ichthyophaga		Wallemiales	Wallemiomycetes	4865	1152	0.040	7.1	0.007	2	absolute	Wallemiales	0	1142	0.050	0.060	ok	
 GCA_000263375.1	Wallemia mellicola		Wallemiales	Wallemiomycetes	5277	1023	0.056	6.7	0.001	1	absolute	Wallemiales	0	1142	0.050	0.060	ok	
+GCA_016097375.2	Ascochyta lentis	sequence_substituted;sequence_unmeasured	Pleosporales	Dothideomycetes	14282	1047	0.138	17.9	0.018	7	order	Pleosporales	80	1206	0.034	0.000	short_orf_heavy	substitute
+GCA_022343315.1	Plenodomus lingam	sequence_substituted;sequence_unmeasured	Pleosporales	Dothideomycetes	11837	1071	0.096	15.6	0.001	1	order	Pleosporales	80	1206	0.034	0.000	ok	
+GCA_020570045.1	Parastagonospora nodorum	sequence_substituted;sequence_unmeasured	Pleosporales	Dothideomycetes	17277	954	0.142	20.3	0.000	0	order	Pleosporales	80	1206	0.034	0.000	short_orf_heavy	substitute
+GCA_002873275.1	Puccinia coronata	sequence_substituted;sequence_unmeasured;gene_count_outlier	Pucciniales	Pucciniomycetes	28270	825	0.105	31.9	0.330	6	order	Pucciniales	7	858	0.100	0.051	duplicated_loci	substitute

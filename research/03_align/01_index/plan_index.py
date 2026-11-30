@@ -114,12 +114,14 @@ import _common as C  # noqa: E402
 
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "data"
+PLANS = OUT
 LEVEL_ORDER = ("Complete Genome", "Chromosome", "Scaffold", "Contig")
 HARD_MIN_GENES = 500             # below this an "annotated" assembly has no gene model at all
 HARD_MIN_FRACTION = 0.1          # ... or less than a tenth of what its relatives carry
 OUTLIER_FRACTION = 0.5           # |genes - median| / median past which a pick is FLAGGED
 BIMODAL_RATIO = 1.8              # max/min gene count at which a species' annotations disagree
 MIN_FOR_SPECIES_BAND = 3         # annotated assemblies needed before a species sets its own median
+MAX_SUBSTITUTIONS = 2            # measured failures per species before its best-ranked stands
 COLS = ("taxid", "taxon", "genus", "family", "role", "is_wheat_pathogen", "db2_calls",
         "cds_source", "accession", "cds_path", "assembly_level", "contig_count",
         "protein_coding_genes", "median_genes", "median_from", "flags", "pick_reason",
@@ -272,9 +274,13 @@ def main():
         in_this_build = [a for a in candidates if a["accession"] in in_build.get(taxid, ())]
         candidates = in_this_build or candidates
 
+        # Only an UNUSABLE verdict moves a pick. redundancy.py separates the two: an assembly
+        # merely unusual for its clade is flagged, because the downstream statistics absorb it
+        # (gene breadth counts only transcripts of 300 bp or more), and churning a reference on
+        # a 1.04x exceedance of a floor is not rigour.
         def sequence_ok(a):
             row = verdicts.get(a["accession"])
-            return row is None or row["verdict"] == "ok"
+            return row is None or row.get("action") != "substitute"
 
         pick, reason = None, ""
         if not candidates and role == "confirm" and unusable:
@@ -282,9 +288,19 @@ def main():
             # with the problem named instead.
             candidates = unusable
         rejected_by_sequence = []
+        exhausted = False
         if candidates:
             ordered = sorted(candidates, key=lambda a: rank(a, median))
-            passing = [a for a in ordered if sequence_ok(a)]
+            # SOME SPECIES HAVE NO BETTER ANNOTATION AND WALKING THE LIST IS A WASTE.
+            # P. nodorum's 153 annotated assemblies are one 2021 submission, every one at
+            # 17,100-17,800 genes and the same short-ORF style, so substitution cannot escape
+            # it: without this cap the loop measures all 153 to learn that. After two measured
+            # failures the best-ranked assembly is accepted with the problem named, and the
+            # length floor in 03_assign is what actually handles it.
+            failed_here = [a for a in ordered
+                           if verdicts.get(a["accession"], {}).get("action") == "substitute"]
+            exhausted = len(failed_here) >= MAX_SUBSTITUTIONS
+            passing = ordered if exhausted else [a for a in ordered if sequence_ok(a)]
             rejected_by_sequence = [a for a in ordered[:ordered.index(passing[0])]
                                     if not sequence_ok(a)] if passing else []
             pick = (passing or ordered)[0]
@@ -294,7 +310,10 @@ def main():
             for a in rejected_by_sequence:
                 reason += (f"; the sequence gate rejected {a['accession']} "
                            f"({verdicts[a['accession']]['verdict']})")
-            if not passing and any(a["accession"] in verdicts for a in ordered):
+            if exhausted:
+                reason += (f"; {len(failed_here)} candidates measured and unusable, so the "
+                           f"species has no better annotation and the best-ranked stands")
+            elif not passing and any(a["accession"] in verdicts for a in ordered):
                 reason += "; EVERY measured candidate fails the sequence gate"
             if not in_this_build:
                 reason += "; NOT in the build the cohort was classified against"
@@ -306,6 +325,7 @@ def main():
         unmeasured = bool(pick and verdicts and pick["accession"] not in verdicts)
         flags = ";".join(f for f, on in (
             ("no_usable_annotation", bool(pick and (genes(pick) or 0) < hard_floor)),
+            ("no_better_annotation", exhausted),
             ("sequence_substituted", bool(rejected_by_sequence)),
             ("sequence_unmeasured", unmeasured),
             ("gene_count_outlier", bool(off)),

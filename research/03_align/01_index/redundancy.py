@@ -99,6 +99,18 @@ SHORT_RATIO = 3.0                # short-ORF share above this multiple of the cl
 DUPLICATED_RATIO = 5.0           # duplication above this multiple of the clade median
 SHORT_FLOOR = 0.08               # ... and never flagged below this absolute share
 DUPLICATED_FLOOR = 0.10          # ... or this absolute duplication
+
+# FLAG AND SUBSTITUTE ARE DIFFERENT DECISIONS, separated 2026-11-30. The thresholds above mark
+# an assembly as unusual for its clade; the ones below mark it as unusable, and only those move
+# a pick. The gap exists because the downstream statistics now absorb the mild cases: gene
+# breadth counts only transcripts of 300 bp or more, so an annotation at 0.112 short against its
+# order's 0.033 costs nothing it can act on. Substituting on a 1.04x exceedance of a floor
+# (S. vesicarium at 0.104 duplication against a 0.10 floor) is churn dressed as rigour.
+GROSS_LENGTH_RATIO = 0.60
+GROSS_SHORT_RATIO = 4.0
+GROSS_SHORT_FLOOR = 0.12
+GROSS_DUPLICATED = 0.25          # absolute: a quarter of loci duplicated is a phased dikaryon
+                                 # or a doubled annotation, and breadth cannot survive either
 MIN_CLADE_PEERS = 4              # measured relatives needed before a clade sets a threshold
 MIN_MEDIAN_CDS = 800             # the absolute fallbacks, from the Pleosporaceae calibration
 MAX_SHORT_SHARE = 0.15
@@ -184,9 +196,18 @@ def main():
                     help="measure these accessions instead, for a head-to-head")
     ap.add_argument("--flagged-only", action="store_true",
                     help="measure only the picks plan_index.py flagged, and their runners-up")
+    ap.add_argument("--new-only", action="store_true",
+                    help="measure only picks absent from the existing table and merge them in, "
+                         "which is the loop step after a substitution")
+    ap.add_argument("--reclassify", action="store_true",
+                    help="recompute the verdicts from an existing table, measuring nothing. "
+                         "The thresholds will be tuned more than once and the measurements "
+                         "will not change when they are")
     args = ap.parse_args()
 
-    lineage = {r["ncbi_taxid"]: (r["order"], r["class"]) for r in rd(C.REFERENCE)}
+    reference = list(rd(C.REFERENCE))
+    lineage = {r["ncbi_taxid"]: (r["order"], r["class"]) for r in reference}
+    lineage_by_name = {r["taxon"]: (r["order"], r["class"]) for r in reference}
 
     targets = []
     if args.cds:
@@ -207,6 +228,43 @@ def main():
 
     # PASS 1: measure. Nothing is judged yet, because the thresholds come out of this set.
     rows = []
+    if args.new_only:
+        existing = PLANS / f"redundancy_{args.label}.tsv"
+        known = {}
+        if existing.exists():
+            for r in rd(existing):
+                r["median_length"] = int(r["median_length"])
+                r["transcripts"] = int(r["transcripts"])
+                known[r["accession"]] = r
+        fresh = [x for x in targets if x[0] not in known]
+        print(f"{len(known)} already measured, {len(fresh)} new")
+        rows = [dict(r) for r in known.values()]
+        for r in rows:
+            for key in ("basis", "clade", "clade_n", "clade_median_length",
+                        "clade_median_short", "clade_median_duplicated", "verdict", "action"):
+                r.pop(key, None)
+            if not r.get("order"):
+                r["order"], r["class"] = lineage_by_name.get(
+                    r["taxon"].replace(" (runner-up)", ""), ("", ""))
+        targets = fresh
+    if args.reclassify:
+        existing = PLANS / f"redundancy_{args.label}.tsv"
+        if not existing.exists():
+            sys.exit(f"nothing to reclassify at {existing}")
+        for r in rd(existing):
+            r["median_length"] = int(r["median_length"])
+            r["transcripts"] = int(r["transcripts"])
+            for key in ("basis", "clade", "clade_n", "clade_median_length",
+                        "clade_median_short", "clade_median_duplicated", "verdict", "action"):
+                r.pop(key, None)
+            # A table written before the lineage columns existed still reclassifies: the clade
+            # comes from the reference table, which is where it came from in the first place.
+            if not r.get("order"):
+                r["order"], r["class"] = lineage_by_name.get(
+                    r["taxon"].replace(" (runner-up)", ""), ("", ""))
+            rows.append(r)
+        print(f"reclassifying {len(rows)} stored measurements, reading no sequence")
+        targets = []
     for accession, taxon, flags, taxid in targets:
         n, median_len, duplicated, worst, short, coding = measure(cds_path(accession))
         order, klass = lineage.get(taxid, ("", ""))
@@ -252,6 +310,13 @@ def main():
                                     r["median_length"] < length_floor)),
             ("short_orf_heavy", float(r["short_share"]) > short_ceiling),
             ("duplicated_loci", float(r["duplicated"]) > dup_ceiling)) if on) or "ok"
+        gross = any((
+            r["median_length"] and
+            r["median_length"] < r["clade_median_length"] * GROSS_LENGTH_RATIO,
+            float(r["short_share"]) > max(GROSS_SHORT_FLOOR,
+                                          r["clade_median_short"] * GROSS_SHORT_RATIO),
+            float(r["duplicated"]) > GROSS_DUPLICATED))
+        r["action"] = "substitute" if gross else ("flag" if r["verdict"] != "ok" else "")
         r["clade_median_short"] = f"{r['clade_median_short']:.3f}"
         r["clade_median_duplicated"] = f"{r['clade_median_duplicated']:.3f}"
 
@@ -285,11 +350,16 @@ def main():
                 print(f"      {clade:<24} {basis:<6} n={n:<4} {length} bp  "
                       f"short {short}  dup {dup}")
         if failing:
-            print(f"  {len(failing)} picks FAIL the sequence gate and should be substituted:")
-            for r in failing:
-                print(f"      {r['taxon']} {r['accession']}: {r['verdict']} "
-                      f"({r['median_length']} bp, {r['short_share']} short, "
-                      f"{r['duplicated']} duplicated)")
+            for action, heading in (("substitute", "UNUSABLE, the pick moves"),
+                                    ("flag", "unusual for its clade, flagged only")):
+                group = [r for r in failing if r["action"] == action]
+                if not group:
+                    continue
+                print(f"\n  {len(group)} {heading}:")
+                for r in group:
+                    print(f"      {r['taxon']} {r['accession']}: {r['verdict']} "
+                          f"({r['median_length']} bp against {r['clade_median_length']}, "
+                          f"{r['short_share']} short, {r['duplicated']} duplicated)")
         else:
             print("  every pick passes the sequence gate")
         print(f"wrote {out.relative_to(C.ROOT)}")

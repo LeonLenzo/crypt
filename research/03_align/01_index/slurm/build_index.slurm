@@ -27,6 +27,7 @@ REPO="/scratch/pawsey1168/llenzo/crypt"
 WORK="${ALIGN_WORK:-/scratch/pawsey1168/llenzo/_align}/${LABEL}"
 
 module load bowtie2/2.5.4--he96a11b_7
+module load python/3.11.6   # the system python3 is 3.6.15
 
 # The reference is rebuilt in the job rather than on the login node: it reads 1.2 GB of CDS
 # and writes as much, which is compute (setonix-never-compute-on-login). It is idempotent, so

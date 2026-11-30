@@ -5,6 +5,11 @@
     python research/03_align/02_align/bam_composition.py --bam path/to/ERR12013040.bam
 
 Reads  $ALIGN_WORK/<label>/bam/<project>/<run>.bam
+
+Needs python 3.11 (`module load python/3.11.6`), as every script in this repo does. Setonix'
+system `python3` is **3.6.15**, where `subprocess.Popen(text=...)` and `Path.unlink(missing_ok=)`
+do not exist, and the jobs that ran before this was noticed were working by luck rather than by
+compatibility: the missing calls were on error paths nothing had taken yet.
 Writes data/composition_<label>.tsv   run x species: reads unique, reads ambiguous, alignments
 
 **This is QC, not the statistic.** `03_assign` owns the three presence facts (species-unique
@@ -89,8 +94,7 @@ def main():
                 for name in species:
                     ambiguous[name] += 1
         host = "triticum_aestivum"
-        fungal_reads = sum(v for k, v in unique.items() if k != host) + \
-            sum(1 for k in ambiguous if k != host and False)
+        fungal_reads = sum(v for k, v in unique.items() if k != host)
         print(f"{bam.name}: {reads:,} aligned reads, "
               f"{capped / max(reads, 1):.2%} at the -k ceiling")
         print(f"  host unique {unique.get(host, 0):,} "

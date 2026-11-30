@@ -32,6 +32,7 @@ REPO="/scratch/pawsey1168/llenzo/crypt"
 
 module load bowtie2/2.5.4--he96a11b_7
 module load samtools/1.24--h9dcdb79_1
+module load python/3.11.6   # the system python3 is 3.6.15
 
 cd "$REPO"
 echo "host $(hostname), shard ${SHARD}/${SHARDS}, ${SLURM_CPUS_PER_TASK} threads, ${LABEL}/${TARGET}"

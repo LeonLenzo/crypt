@@ -23,6 +23,8 @@ shift || true
 EXTRA=("$@")          # e.g. --new-only, the loop step after a substitution
 REPO="/scratch/pawsey1168/llenzo/crypt"
 
+module load python/3.11.6   # the system python3 is 3.6.15
+
 cd "$REPO"
 echo "host $(hostname), label ${LABEL}"
 time python3 research/03_align/01_index/redundancy.py --label "${LABEL}" "${EXTRA[@]}"

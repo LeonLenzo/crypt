@@ -1,0 +1,63 @@
+accession	taxon	flags	transcripts	median_length	short_share	coding_mbp	duplicated	max_partners	verdict
+GCA_001642055.1	Alternaria alternata	species_bimodal	13466	1149	0.039	18.5	0.000	3	ok
+GCA_004154815.1	Alternaria arborescens		12852	1176	0.049	18.0	0.000	1	ok
+GCA_024043155.1	Alternaria arbusti		11721	1185	0.023	16.6	0.000	0	ok
+GCA_907166805.1	Alternaria atra		12227	1245	0.022	18.3	0.054	1	ok
+GCA_036768465.1	Alternaria brassicae		13222	1236	0.033	19.2	0.002	3	ok
+GCA_059186605.1	Alternaria brassicicola		9763	1215	0.026	14.3	0.012	3	ok
+GCA_951284595.1	Alternaria burnsii		13345	1224	0.031	19.1	0.013	1	ok
+GCA_060574935.1	Alternaria chartarum		14160	1191	0.040	19.8	0.000	0	ok
+GCA_024043145.1	Alternaria conjuncta		11648	1197	0.024	16.6	0.000	0	ok
+GCA_001950455.1	Alternaria consortialis		12709	1203	0.042	18.1	0.001	3	ok
+GCA_042100115.1	Alternaria dauci		10026	1275	0.022	15.1	0.008	33	ok
+GCA_023757985.1	Alternaria ethzedia		10985	1245	0.019	16.3	0.000	0	ok
+GCA_004156025.2	Alternaria gaisen		13201	1182	0.047	18.5	0.009	7	ok
+GCA_023758085.1	Alternaria hordeiaustralica		11036	1221	0.020	16.0	0.000	0	ok
+GCA_024043165.1	Alternaria incomplexa		10979	1206	0.022	15.9	0.000	0	ok
+GCA_024043175.1	Alternaria infectoria		10982	1215	0.017	16.1	0.000	0	ok
+GCA_019059555.1	Alternaria longipes		14824	1200	0.037	20.9	0.021	11	ok
+GCA_023757995.1	Alternaria metachromatica		11000	1212	0.020	16.0	0.000	0	ok
+GCA_023758075.1	Alternaria novae-zelandiae		10919	1242	0.018	16.2	0.000	0	ok
+GCA_040583965.1	Alternaria oregonensis		13562	1200	0.035	19.2	0.000	0	ok
+GCA_019702505.1	Alternaria panax		11837	1200	0.028	17.4	0.023	51	ok
+GCA_024291825.1	Alternaria postmessia		11632	1233	0.019	17.1	0.000	0	ok
+GCA_024043135.1	Alternaria rosae		11226	1191	0.023	16.1	0.000	0	ok
+GCA_002952155.1	Alternaria solani		12317	1230	0.035	17.8	0.000	0	ok
+GCA_023758125.1	Alternaria sp. Ai002NY15		11042	1209	0.018	16.0	0.000	0	ok
+GCA_023758005.1	Alternaria sp. BMP 0032		10997	1218	0.018	16.0	0.000	0	ok
+GCA_023758145.1	Alternaria sp. BMP 2799		11051	1212	0.020	16.0	0.000	0	ok
+GCA_003574525.1	Alternaria sp. MG1		13440	1119	0.032	18.1	0.000	3	ok
+GCA_966192485.1	Alternaria sp. RS040		11601	1227	0.020	16.9	0.000	1	ok
+GCA_004156015.1	Alternaria tenuissima		13164	1182	0.046	18.5	0.001	1	ok
+GCA_023758025.1	Alternaria triticimaculans		10994	1251	0.017	16.3	0.000	0	ok
+GCA_040583995.1	Alternaria triticina		13438	1203	0.033	19.0	0.000	0	ok
+GCA_023758065.1	Alternaria ventricosa		10954	1212	0.020	15.9	0.000	0	ok
+GCA_023758015.1	Alternaria viburni		11747	1191	0.024	16.7	0.000	0	ok
+GCA_026262445.1	Bipolaris bicolor		11660	1248	0.039	17.1	0.011	6	ok
+GCA_035078755.1	Bipolaris gigantea		9965	1215	0.040	14.2	0.028	5	ok
+GCA_028564845.1	Bipolaris maydis		11726	1230	0.039	17.9	0.087	9	ok
+GCA_000523455.1	Bipolaris oryzae		12002	1117	0.076	16.1	0.000	1	ok
+GCA_055773965.2	Bipolaris sivanesaniana		10205	1254	0.024	15.2	0.003	5	ok
+GCA_000338995.1	Bipolaris sorokiniana		12214	1104	0.079	16.3	0.007	11	ok
+GCA_000527765.2	Bipolaris victoriae		11586	1248	0.039	17.0	0.003	6	ok
+GCA_000523435.1	Bipolaris zeicola		12853	1059	0.112	16.5	0.000	1	ok
+GCA_059054275.1	Curvularia cactivora		8905	1248	0.024	13.3	0.000	0	ok
+GCA_023920165.1	Curvularia clavata		10170	1347	0.018	16.7	0.005	14	ok
+GCA_020744315.1	Curvularia eragrostidis		13032	1191	0.036	18.4	0.000	0	ok
+GCA_002982235.1	Curvularia geniculata		11520	1260	0.037	17.0	0.000	0	ok
+GCA_026262405.1	Curvularia hawaiiensis		10955	1251	0.038	16.0	0.016	2	ok
+GCA_011058905.1	Curvularia kusanoi		11490	1233	0.020	16.9	0.000	0	ok
+GCA_005212705.1	Curvularia lunata		11517	1260	0.037	17.0	0.000	0	ok
+GCA_000817285.1	Curvularia papendorfii		11427	1221	0.040	16.3	0.006	1	ok
+GCA_026262435.1	Curvularia spicifera		11435	1248	0.041	16.8	0.002	9	ok
+GCA_010015605.1	Decorospora gaudefroyi		11835	1083	0.069	15.8	0.004	1	ok
+GCA_034640345.1	Drechslera avenae		11142	1242	0.043	16.4	0.000	0	ok
+GCA_026367775.1	Exserohilum rostratum		11983	1221	0.057	17.4	0.025	5	ok
+GCA_000359705.1	Exserohilum turcicum		11698	1128	0.056	16.0	0.003	4	ok
+GCA_012365135.1	Pyrenophora graminea		10919	1182	0.057	15.4	0.001	1	ok
+GCA_000465215.2	Pyrenophora seminiperda		8698	1197	0.071	13.0	0.000	0	ok
+GCA_006112615.1	Pyrenophora teres		10654	1206	0.031	16.2	0.007	5	ok
+GCA_022813065.1	Pyrenophora tritici-repentis		12851	1164	0.058	18.1	0.028	16	ok
+GCA_059628595.1	Stemphylium eturmiunum		14282	1248	0.038	22.3	0.081	122	ok
+GCA_003268315.2	Stemphylium lycopersici		12365	1221	0.030	17.7	0.026	3	ok
+GCA_055672515.1	Stemphylium vesicarium		14689	1248	0.038	23.0	0.104	107	ok

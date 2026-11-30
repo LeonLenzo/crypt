@@ -19,15 +19,12 @@
 set -euo pipefail
 
 LABEL="${1:-pleosporaceae}"
+shift || true
+EXTRA=("$@")          # e.g. --new-only, the loop step after a substitution
 REPO="/scratch/pawsey1168/llenzo/crypt"
 
 cd "$REPO"
 echo "host $(hostname), label ${LABEL}"
-time python3 research/03_align/01_index/redundancy.py --label "${LABEL}"
+time python3 research/03_align/01_index/redundancy.py --label "${LABEL}" "${EXTRA[@]}"
 
-# The head-to-head the flag exists for: A. alternata's two Scaffold annotations, one contig
-# apart in contiguity and 11,000 genes apart in content.
-echo
-echo "=== A. alternata, the two candidates ==="
-time python3 research/03_align/01_index/redundancy.py --cds GCA_016097525.1 GCA_001642055.1
 echo "done"

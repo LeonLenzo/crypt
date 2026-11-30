@@ -137,7 +137,7 @@ release/02_reference/data/raw/cds/GCA_023242295.1/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_021399435.1/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_042826995.1/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_027946445.1/cds_from_genomic.fna
-release/02_reference/data/raw/cds/GCA_022607105.2/cds_from_genomic.fna
+release/02_reference/data/raw/cds/GCA_016097375.2/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_004011695.2/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_010094145.1/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_027946415.1/cds_from_genomic.fna
@@ -163,7 +163,7 @@ release/02_reference/data/raw/cds/GCA_030039215.1/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_030039245.1/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_022343325.1/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_025504975.1/cds_from_genomic.fna
-release/02_reference/data/raw/cds/GCA_000230375.1/cds_from_genomic.fna
+release/02_reference/data/raw/cds/GCA_022343315.1/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_010093695.1/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_029542905.1/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_029542985.1/cds_from_genomic.fna
@@ -331,7 +331,7 @@ release/02_reference/data/raw/cds/GCA_037954305.1/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_037954315.1/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_010094095.1/cds_from_genomic.fna
 research/predict/data/predicted/GCA_022559985.1/coding.fa
-release/02_reference/data/raw/cds/GCA_016801405.1/cds_from_genomic.fna
+release/02_reference/data/raw/cds/GCA_020570045.1/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_001642055.1/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_004154815.1/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_024043155.1/cds_from_genomic.fna
@@ -403,7 +403,7 @@ release/02_reference/data/raw/cds/GCA_000182895.1/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_004369085.1/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_020736565.1/cds_from_genomic.fna
 research/predict/data/predicted/GCA_019395275.1/coding.fa
-release/02_reference/data/raw/cds/GCA_002873125.1/cds_from_genomic.fna
+release/02_reference/data/raw/cds/GCA_002873275.1/cds_from_genomic.fna
 release/02_reference/data/raw/cds/GCA_008522505.1/cds_from_genomic.fna
 research/predict/data/predicted/GCA_062009385.1/coding.fa
 release/02_reference/data/raw/cds/GCA_001263375.1/cds_from_genomic.fna

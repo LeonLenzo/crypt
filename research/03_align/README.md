@@ -229,6 +229,30 @@ That is a direct control on the failure mode below, and it is the same logic `05
 applies one level up as "reads piled, not spread". Compute spread per (species x gene) and
 require it before a gene joins either set.
 
+### The reference is judged against its own clade, and gene breadth carries a length floor
+
+Added 2026-11-30, after measuring all 481 genus-scope picks.
+
+**Clade-relative, because absolute thresholds flag rusts for being rusts.** Order medians of
+CDS length sit at 1,126 to 1,434 bp for every measured order except **Pucciniales at 858 bp**,
+whose short-ORF share is 10% against 2 to 6% and whose duplication is 0.051 against ~0.000. A
+dikaryon duplicates loci and a rust gene is shorter; neither is a bad annotation. So an assembly
+is judged against the other measured assemblies of its own order, leave-one-out, and *P.
+graminis*, *P. sorghi* and *P. coronata* stop failing for their biology. What still fails is
+worth acting on: *P. nodorum* at 933 bp with 15.8% short against its order's 1,208 bp and 3.3%,
+*P. lingam* at 1,002 bp with 17.7%, and *P. coronata*'s 0.314 duplication, which is a phased
+dikaryon and is still a reason not to count two haplotypes as two genes.
+
+**The length floor exists because choosing assemblies cannot fix *P. nodorum*.** All 153
+annotated assemblies of that species come from one 2021 submission, every one at 17,100 to
+17,800 genes on a ~37 Mb genome, so there is no alternative annotation style to move to. It is
+also a wheat pathogen the chapter's claims rest on. So gene breadth, which is the presence fact
+short ORFs inflate, counts only transcripts of at least 300 bp (`_common.MIN_CDS_FOR_BREADTH`),
+for every species alike. Short transcripts still receive reads and those reads still count
+toward species-unique totals; what a short transcript cannot do is add a gene to the breadth
+statistic. One rule applied uniformly beats a per-species judgement about references that do not
+exist.
+
 ### Presence, before function
 
 The three facts the old module defined still stand, read off alignments rather than an EM:

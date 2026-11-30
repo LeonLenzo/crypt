@@ -52,6 +52,17 @@ HOST_TAXID = "4565"
 
 ARM = "db2"
 
+# THE LENGTH FLOOR FOR GENE BREADTH, decided 2026-11-30, enforced in 03_assign and not here.
+# Gene breadth (distinct genes carrying species-unique reads) is one of job 1's three presence
+# facts, and an over-annotated reference inflates it with short spurious ORFs: A. alternata's
+# rejected annotation held 5,153 records under 300 bp. Choosing a better assembly fixes that
+# case and CANNOT fix P. nodorum, where all 153 annotated assemblies of the species come from
+# one 2021 submission at 17,100-17,800 genes and a 933 bp median. So the floor is applied where
+# it bites, uniformly, to every species alike: a transcript shorter than this does not count
+# toward gene breadth. It still carries reads, and those reads still count toward species-unique
+# totals; what it cannot do is add a gene to the breadth statistic.
+MIN_CDS_FOR_BREADTH = 300
+
 # Where the big artefacts go: the reference FASTA, the transcript table, the index, the BAMs.
 # OUTSIDE the repo, deliberately. The repo holds code and small tables; a 1.2 GB FASTA and a
 # 60 MB transcript table are neither. ALIGN_WORK overrides it, which is how a SLURM job points

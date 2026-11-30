@@ -14,6 +14,30 @@ a genuinely larger genome, and NCBI's table says the same thing in all three cas
 the measurement that separates them.** A duplicated annotation carries a near-identical twin
 for most of its loci; a larger genome carries more DISTINCT genes.
 
+## THE VERDICT IS RELATIVE TO THE CLADE, measured 2026-11-30
+
+The first version used absolute thresholds, calibrated on the Pleosporaceae plan where every
+pick sat between 1,059 and 1,347 bp. **They do not transfer, and the genus-scope run proved
+it.** Order medians over the 481 measured assemblies:
+
+    Hypocreales      146   1236 bp    3.0% short   0.000 duplicated
+    Eurotiales       102   1200 bp    4.8%         0.002
+    Pleosporales      78   1208 bp    3.3%         0.000
+    Ustilaginales     11   1434 bp    2.6%         0.021
+    Pucciniales        7    858 bp   10.0%         0.051
+
+**Pucciniales is a different organism, not a worse annotation.** Rust CDS medians are genuinely
+shorter, rust short-ORF shares genuinely higher, and a dikaryon's two haplotypes genuinely
+duplicate loci. Absolute thresholds flagged *P. graminis*, *P. sorghi* and *P. coronata* for
+being rusts, while all three sit at 0.84 to 0.91 of their OWN order's median.
+
+So each assembly is judged against the other measured assemblies of its order, leave-one-out,
+falling back to its class and then to absolute values when the order holds too few to calibrate
+with. What survives that correction is the set worth acting on: *P. nodorum* at 933 bp with
+15.8% short against its order's 1,208 bp and 3.3%, and *P. lingam* at 1,002 bp with 17.7%.
+*P. coronata*'s 0.314 duplication survives too, which is what a phased dikaryon looks like and
+is still a reason not to count both haplotypes as distinct genes.
+
 ## TWO STATISTICS, BECAUSE THE FIRST ONE ANSWERED NO AND THE QUESTION WAS STILL OPEN
 
 **`duplicated`**: for each transcript, sample every 16th 31-mer, then ask whether another
@@ -66,15 +90,29 @@ import _common as C  # noqa: E402
 HERE = Path(__file__).resolve().parent
 PLANS = HERE / "data"
 K = 31
-MIN_MEDIAN_CDS = 800             # bp; the Pleosporaceae picks run 1,059-1,347 and the one
-                                 # rejected annotation sits at 576
-MAX_SHORT_SHARE = 0.15           # of CDS under SHORT_CDS; normal is ~0.04, the bad one 0.21
-MAX_DUPLICATED = 0.30            # the observed maximum from real gene families is 0.104
+# Clade-relative multipliers, and the absolute values they fall back to when a clade is too
+# small to calibrate with. The multipliers are what the thresholds actually are; the absolutes
+# only apply to an assembly whose order and class hold fewer than MIN_CLADE_PEERS measured
+# relatives, where there is nothing to be relative to.
+LENGTH_RATIO = 0.70              # median CDS below this share of the clade median
+SHORT_RATIO = 3.0                # short-ORF share above this multiple of the clade median
+DUPLICATED_RATIO = 5.0           # duplication above this multiple of the clade median
+SHORT_FLOOR = 0.08               # ... and never flagged below this absolute share
+DUPLICATED_FLOOR = 0.10          # ... or this absolute duplication
+MIN_CLADE_PEERS = 4              # measured relatives needed before a clade sets a threshold
+MIN_MEDIAN_CDS = 800             # the absolute fallbacks, from the Pleosporaceae calibration
+MAX_SHORT_SHARE = 0.15
+MAX_DUPLICATED = 0.30
 STRIDE = 16
 SHARE = 0.90
 SHORT_CDS = 300                  # bp; below this a CDS is a short ORF, and an over-annotation
                                  # is mostly these. Not a quality judgement on one gene.
 KRAKEN_PREFIX = re.compile(r"^kraken:taxid\|\d+\|")
+
+
+def rd(path):
+    with open(path, newline="", encoding="utf-8") as fh:
+        yield from csv.DictReader(fh, delimiter="\t")
 
 
 def records(path):
@@ -148,6 +186,8 @@ def main():
                     help="measure only the picks plan_index.py flagged, and their runners-up")
     args = ap.parse_args()
 
+    lineage = {r["ncbi_taxid"]: (r["order"], r["class"]) for r in rd(C.REFERENCE)}
+
     targets = []
     if args.cds:
         targets = [(a, a, "", "") for a in args.cds]
@@ -159,27 +199,61 @@ def main():
                 accession = row["accession"] or Path(row["cds_path"]).parent.name
                 if args.flagged_only and not row["flags"]:
                     continue
-                targets.append((accession, row["taxon"], row["flags"], row["runners_up"]))
+                targets.append((accession, row["taxon"], row["flags"], row["taxid"]))
                 if args.flagged_only:
                     for other in filter(None, row["runners_up"].split(";")):
                         targets.append((other.split("(")[0], row["taxon"] + " (runner-up)",
-                                        "", ""))
+                                        "", row["taxid"]))
 
+    # PASS 1: measure. Nothing is judged yet, because the thresholds come out of this set.
     rows = []
-    for accession, taxon, flags, _ in targets:
+    for accession, taxon, flags, taxid in targets:
         n, median_len, duplicated, worst, short, coding = measure(cds_path(accession))
-        verdict = ";".join(v for v, on in (
-            ("over_annotated", median_len and median_len < MIN_MEDIAN_CDS),
-            ("short_orf_heavy", short > MAX_SHORT_SHARE),
-            ("duplicated_loci", duplicated > MAX_DUPLICATED)) if on) or "ok"
+        order, klass = lineage.get(taxid, ("", ""))
         rows.append({"accession": accession, "taxon": taxon, "flags": flags,
+                     "order": order, "class": klass,
                      "transcripts": n, "median_length": median_len,
                      "short_share": f"{short:.3f}", "coding_mbp": f"{coding / 1e6:.1f}",
-                     "duplicated": f"{duplicated:.3f}", "max_partners": worst,
-                     "verdict": verdict})
-        print(f"  {taxon:<34} {accession:<18} {n:>7,} tx  median {median_len:>5} bp  "
-              f"short {short:>5.1%}  dup {duplicated:.3f}  {verdict}"
-              + (f"  [{flags}]" if flags else ""))
+                     "duplicated": f"{duplicated:.3f}", "max_partners": worst})
+        print(f"  measured {taxon:<32} {accession:<18} {n:>7,} tx  "
+              f"median {median_len:>5} bp  short {short:>5.1%}  dup {duplicated:.3f}")
+
+    # PASS 2: judge, against the assembly's own clade and leaving itself out of it.
+    for rank_name in ("order", "class"):
+        groups = defaultdict(list)
+        for r in rows:
+            if r[rank_name]:
+                groups[r[rank_name]].append(r)
+        for r in rows:
+            if r.get("basis"):
+                continue
+            peers = [p for p in groups.get(r[rank_name], []) if p is not r]
+            if len(peers) >= MIN_CLADE_PEERS:
+                r["basis"] = rank_name
+                r["clade"] = r[rank_name]
+                r["clade_n"] = len(peers)
+                r["clade_median_length"] = int(statistics.median(
+                    p["median_length"] for p in peers))
+                r["clade_median_short"] = statistics.median(
+                    float(p["short_share"]) for p in peers)
+                r["clade_median_duplicated"] = statistics.median(
+                    float(p["duplicated"]) for p in peers)
+    for r in rows:
+        if not r.get("basis"):
+            r.update(basis="absolute", clade=r["order"] or r["class"] or "", clade_n=0,
+                     clade_median_length=int(MIN_MEDIAN_CDS / LENGTH_RATIO),
+                     clade_median_short=MAX_SHORT_SHARE / SHORT_RATIO,
+                     clade_median_duplicated=MAX_DUPLICATED / DUPLICATED_RATIO)
+        length_floor = r["clade_median_length"] * LENGTH_RATIO
+        short_ceiling = max(SHORT_FLOOR, r["clade_median_short"] * SHORT_RATIO)
+        dup_ceiling = max(DUPLICATED_FLOOR, r["clade_median_duplicated"] * DUPLICATED_RATIO)
+        r["verdict"] = ";".join(v for v, on in (
+            ("over_annotated", bool(r["median_length"] and
+                                    r["median_length"] < length_floor)),
+            ("short_orf_heavy", float(r["short_share"]) > short_ceiling),
+            ("duplicated_loci", float(r["duplicated"]) > dup_ceiling)) if on) or "ok"
+        r["clade_median_short"] = f"{r['clade_median_short']:.3f}"
+        r["clade_median_duplicated"] = f"{r['clade_median_duplicated']:.3f}"
 
     if not args.cds:
         out = PLANS / f"redundancy_{args.label}.tsv"
@@ -196,6 +270,20 @@ def main():
               f"range {values[0]:.3f} to {values[-1]:.3f}")
         print(f"  median CDS length:   median {statistics.median(lengths):.0f} bp, "
               f"range {lengths[0]} to {lengths[-1]}")
+        print("\n  the clades the verdicts are relative to:")
+        seen = {}
+        for r in rows:
+            seen.setdefault((r["basis"], r["clade"]),
+                            (r["clade_n"], r["clade_median_length"],
+                             r["clade_median_short"], r["clade_median_duplicated"]))
+        for (basis, clade), (n, length, short, dup) in sorted(
+                seen.items(), key=lambda kv: -kv[1][0]):
+            if basis == "absolute":
+                print(f"      {'(absolute fallback)':<24} no clade with "
+                      f"{MIN_CLADE_PEERS}+ measured relatives")
+            else:
+                print(f"      {clade:<24} {basis:<6} n={n:<4} {length} bp  "
+                      f"short {short}  dup {dup}")
         if failing:
             print(f"  {len(failing)} picks FAIL the sequence gate and should be substituted:")
             for r in failing:

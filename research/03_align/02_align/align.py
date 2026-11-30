@@ -23,13 +23,33 @@ in the order of records, so spread per transcript is computed from the same sing
 ~900 Gbases of alignments to recover information already present would be the most expensive
 no-op in the pipeline.
 
+## MEASURED 2026-11-30: A CLADE-SCOPED INDEX CANNOT CONFIRM PRESENCE IN A FIELD SAMPLE
+
+The first three runs aligned against the Pleosporaceae index produced *Stemphylium
+lycopersici* as the top fungal species by unique reads in all three (132,463 / 68,960 /
+45,172). `db2` calls that tomato pathogen in ONE run of the entire cohort.
+
+The reason is in the runs' own detections: they are dominated by *Puccinia triticina* and
+*graminis*, *Zymoseptoria tritici* and *Microdochium nivale* at coverage 0.17 to 0.60, and not
+one of those is in a Pleosporaceae index. **Reads from an organism absent from the index are
+pushed onto whatever relative IS present**, which is the failure the module's own design names
+as the reason the competitive reference is load-bearing. A family-scoped index makes every
+other fungus in a field sample a missing organism, so its species-unique counts are an artefact
+of the scope rather than evidence about an organism.
+
+So the index has to hold every taxon the screen called, plus competitors: **genus scope, 481
+taxa, ~9 Gbp**. The Pleosporaceae index remains useful for exactly one thing, which is
+measuring this effect, and it was worth 13 minutes to learn it rather than arguing it.
+
 ## -k, AND THE FALSE UNIQUENESS IT CAN MANUFACTURE
 
 `-k N` reports up to N alignments and stops looking. A read whose first N alignments all belong
 to ONE species is counted species-unique, while alignment N+1 might have belonged to another:
 **the cap can create uniqueness rather than only hiding ambiguity**. So N is deliberately well
 above the number of species a conserved transcript plausibly matches, and `03_assign` reports
-the share of reads that hit the ceiling. A rising ceiling rate invalidates the uniqueness call
+the share of reads that hit the ceiling. **MEASURED: k=20 is far too low.** On the Pleosporaceae
+index 21%, 54% and 32% of aligned reads sat at the ceiling, over an index of 62 taxa; a 481-taxon
+index can only be worse, so k is swept on the real index before any production run. A rising ceiling rate invalidates the uniqueness call
 rather than merely weakening it, which is why it is reported beside every statistic and not
 buried in a log.
 
@@ -135,6 +155,8 @@ def main():
                     f"(default {DEFAULT_K}); see the docstring on false uniqueness")
     ap.add_argument("--local", action="store_true", help="soft-clipping mode, for the "
                                                          "end-to-end comparison")
+    ap.add_argument("--tag", default="", help="suffix for the output directory, so a "
+                    "parameter sweep does not collide with the production BAMs")
     ap.add_argument("--time-only", action="store_true",
                     help="align, report throughput, and KEEP the BAMs; the sizing run")
     args = ap.parse_args()
@@ -154,7 +176,7 @@ def main():
     if not rows:
         sys.exit("no runs selected")
 
-    out_dir = C.ALIGN_WORK / args.label / "bam"
+    out_dir = C.ALIGN_WORK / args.label / (f"bam_{args.tag}" if args.tag else "bam")
     tmp_tag = f"s{index_of}of{shards}"
     manifest_path = out_dir / f"align_manifest_{tmp_tag}.tsv"
     out_dir.mkdir(parents=True, exist_ok=True)

@@ -109,8 +109,16 @@ def main():
                          "ambiguous": ambiguous.get(name, 0),
                          "reads_in_bam": reads, "ceiling_share": f"{capped / max(reads, 1):.4f}"})
 
+    # The filename follows the BAMs, not --label: a sweep measuring bam_k50/ under the genus
+    # index was overwriting composition_pleosporaceae.tsv, which is how a table ends up
+    # describing something other than its own name.
     OUT.mkdir(parents=True, exist_ok=True)
-    out = OUT / f"composition_{args.label}.tsv"
+    if args.bam:
+        stem = bams[0].parent.parent.name            # bam, bam_k50, ...
+        label = f"{bams[0].parent.parent.parent.name}_{stem}"
+    else:
+        label = args.label
+    out = OUT / f"composition_{label}.tsv"
     with open(out, "w", newline="", encoding="utf-8") as fh:
         w = csv.DictWriter(fh, fieldnames=list(rows[0]), delimiter="\t", lineterminator="\n")
         w.writeheader()

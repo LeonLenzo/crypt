@@ -19,7 +19,8 @@ R=/scratch/pawsey1168/llenzo/crypt
 G=$R/02_classify/data/bronze/genomes
 DATASETS=/software/projects/pawsey1168/llenzo/bin/datasets
 mkdir -p "$G"
-row=$(tail -n +2 "$R/research/predict/data/rest125.tsv" | sed -n "${SLURM_ARRAY_TASK_ID}p")
+LIST="${LIST:-data/rest125.tsv}"   # accession in column 1, one header line
+row=$(tail -n +2 "$R/research/predict/$LIST" | sed -n "${SLURM_ARRAY_TASK_ID}p")
 [ -z "$row" ] && exit 0
 ACC=$(echo "$row" | cut -f1)
 if [ -n "$(find "$G/$ACC" -name "*_genomic.fna" 2>/dev/null)" ]; then echo "skip $ACC (present)"; exit 0; fi

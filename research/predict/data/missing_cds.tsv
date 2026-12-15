@@ -1,0 +1,65 @@
+accession	taxid	tier	reason
+GCA_000601435.1	285811	A	silent plant x plant_pathogen, 2 assemblies, no gene model
+GCA_001457955.1	13563	A	silent plant x plant_pathogen, 4 assemblies, no gene model
+GCA_001599095.1	45558	C2	competitor for Hyphopichia burtonii (1 annotated assemblies, no annotated congener)
+GCA_001599375.1	73001	A	silent wheat x none, 2 assemblies, no gene model
+GCA_001599815.1	2710536	A	silent wheat x none, 1 assemblies, no gene model
+GCA_001600095.1	157611	A	silent wheat x none, 2 assemblies, no gene model
+GCA_001600675.1	28986	C2	competitor for Millerozyma farinosa (1 annotated assemblies, no annotated congener)
+GCA_001630605.1	79858	A	silent wheat x none, 2 assemblies, no gene model
+GCA_001693025.3	290576	A	silent plant x plant_pathogen, 6 assemblies, no gene model
+GCA_001748405.1	1804209	C2	competitor for Paraphoma chrysanthemicola (2 annotated assemblies, no annotated congener)
+GCA_001950475.1	97093	A	silent wheat x none, 2 assemblies, no gene model
+GCA_002018265.1	312341	A	silent plant x plant_pathogen, 1 assemblies, no gene model
+GCA_002116355.1	332034	C2	competitor for Dothistroma septosporum (1 annotated assemblies, no annotated congener)
+GCA_002249775.1	27358	A	silent plant x plant_pathogen, 3 assemblies, no gene model
+GCA_002940785.1	39291	A	silent wheat x none, 6 assemblies, no gene model
+GCA_002994015.1	29003	A	silent plant x plant_pathogen, 2 assemblies, no gene model
+GCA_003012165.1	1859971	A	silent wheat x none, 1 assemblies, no gene model
+GCA_003049425.1	36781	C2	competitor for Magnaporthiopsis poae (1 annotated assemblies, no annotated congener)
+GCA_003049465.1	165777	A	silent wheat x none, 1 assemblies, no gene model
+GCA_003386485.1	1585795	A	silent plant x plant_pathogen, 1 assemblies, no gene model
+GCA_003671435.1	124036	A	silent wheat x none, 2 assemblies, no gene model
+GCA_004299765.1	28572	A	silent wheat x none, 10 assemblies, no gene model
+GCA_004849945.1	40380	A	silent wheat x none, 5 assemblies, no gene model
+GCA_006503535.1	112178	A	silent wheat x none, 1 assemblies, no gene model
+GCA_006681795.1	929235	A	silent plant x plant_pathogen, 8 assemblies, no gene model
+GCA_008122225.1	984309	A	silent plant x plant_pathogen, 1 assemblies, no gene model
+GCA_012274445.1	2698418	A	silent plant x plant_pathogen, 1 assemblies, no gene model
+GCA_014825535.1	5411	B	dark genus recorded on wheat (5 species in scope)
+GCA_014825765.1	89926	A	silent wheat x none, 2 assemblies, no gene model
+GCA_014849355.1	40262	C2	competitor for Cryphonectria parasitica (1 annotated assemblies, no annotated congener)
+GCA_016109475.1	39412	A	silent wheat x none, 6 assemblies, no gene model
+GCA_016758845.1	335854	A	silent wheat x none, 1 assemblies, no gene model
+GCA_017654735.1	1895944	A	silent wheat x none, 1 assemblies, no gene model
+GCA_022560035.1	749552	C2	competitor for Boeremia exigua (2 annotated assemblies, no annotated congener)
+GCA_022836995.1	132184	A	silent plant x plant_pathogen, 2 assemblies, no gene model
+GCA_023084525.1	2021124	C2	competitor for Botryosphaeria dothidea (2 annotated assemblies, no annotated congener)
+GCA_026119995.1	114231	A	silent wheat x none, 4 assemblies, no gene model
+GCA_026873275.1	1921599	C2	competitor for Pseudopithomyces chartarum (1 annotated assemblies, no annotated congener)
+GCA_027569315.1	5054	A	silent wheat x none, 1 assemblies, no gene model
+GCA_028456235.1	85572	A	silent wheat x none, 3 assemblies, no gene model
+GCA_028456385.1	33176	B	dark genus recorded on wheat (3 species in scope)
+GCA_028458545.1	33175	A	silent wheat x none, 3 assemblies, no gene model
+GCA_030278935.1	40695	A	silent wheat x none, 1 assemblies, no gene model
+GCA_030567955.1	1853550	A	silent wheat x none, 15 assemblies, no gene model
+GCA_030770065.1	53655	A	silent wheat x none, 9 assemblies, no gene model
+GCA_037855235.1	49569	A	silent wheat x none, 5 assemblies, no gene model
+GCA_038381055.1	906972	C2	competitor for Ustilaginoidea virens (2 annotated assemblies, no annotated congener)
+GCA_039880875.1	1405805	A	silent wheat x none, 2 assemblies, no gene model
+GCA_040333175.1	28576	A	silent wheat x none, 1 assemblies, no gene model
+GCA_041753865.1	278952	A	silent wheat x none, 1 assemblies, no gene model
+GCA_045933385.1	157179	A	silent wheat x none, 2 assemblies, no gene model
+GCA_047837085.1	1435034	C2	competitor for Macrophomina phaseolina (2 annotated assemblies, no annotated congener)
+GCA_048569445.1	64636	A	silent wheat x none, 2 assemblies, no gene model
+GCA_048999985.1	76351	A	silent wheat x none, 2 assemblies, no gene model
+GCA_051527715.1	89141	A	silent wheat x none, 8 assemblies, no gene model
+GCA_052935135.1	89920	B	dark genus recorded on wheat (6 species in scope)
+GCA_054127445.1	49224	A	silent wheat x none, 7 assemblies, no gene model
+GCA_058382225.1	1579221	A	silent plant x plant_pathogen, 2 assemblies, no gene model
+GCA_059642765.1	39703	A	silent plant x plant_pathogen, 1 assemblies, no gene model
+GCA_059756515.1	214992	C2	competitor for Papiliotrema laurentii (1 annotated assemblies, no annotated congener)
+GCA_060154625.1	4841	A	silent wheat x none, 4 assemblies, no gene model
+GCA_928852645.1	684617	C2	competitor for Mycosarcoma maydis (1 annotated assemblies, no annotated congener)
+GCA_958299125.1	76659	A	silent plant x plant_pathogen, 1 assemblies, no gene model
+GCA_963379335.1	5065	A	silent wheat x none, 1 assemblies, no gene model

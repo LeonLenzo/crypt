@@ -1,0 +1,97 @@
+species	unique_low_k	held	flipped	flipped_share	flipped_to
+triticum_aestivum	4196417	4195856	561	0.0001	puccinia_graminis(225);penicillium_lagena(146);chaetomium_olivicolor(130)
+puccinia_graminis	114702	114702	0	0.0000	
+filobasidium_floriforme	59253	59253	0	0.0000	
+cadophora_sp_dse1049	45248	45248	0	0.0000	
+penicillium_lagena	38011	38011	0	0.0000	
+penicillium_taxi	24099	24099	0	0.0000	
+diaporthe_vaccinii	19325	19325	0	0.0000	
+stemphylium_lycopersici	14841	14841	0	0.0000	
+botrytis_fragariae	14153	14153	0	0.0000	
+alternaria_alternata	11854	11854	0	0.0000	
+penicillium_cosmopolitanum	11387	11387	0	0.0000	
+diaporthe_sp_pmi_573	10795	10795	0	0.0000	
+penicillium_thymicola	7166	7165	1	0.0001	penicillium_nalgiovense(1);penicillium_nordicum(1);penicillium_italicum(1)
+rhodotorula_graminis	3959	3959	0	0.0000	
+didymella_exigua	3939	3939	0	0.0000	
+wallemia_mellicola	2965	2965	0	0.0000	
+plenodomus_tracheiphilus	995	995	0	0.0000	
+penicillium_hetheringtonii	841	841	0	0.0000	
+fusarium_flagelliforme	763	763	0	0.0000	
+penicillium_italicum	604	97	507	0.8394	penicillium_thymicola(409);penicillium_nalgiovense(231);penicillium_olsonii(124)
+fusarium_keratoplasticum	453	453	0	0.0000	
+wallemia_ichthyophaga	443	443	0	0.0000	
+fusarium_sp_ph1	432	432	0	0.0000	
+naganishia_cerealis	383	383	0	0.0000	
+penicillium_desertorum	303	303	0	0.0000	
+penicillium_brevicompactum	204	204	0	0.0000	
+parastagonospora_avenae	185	184	1	0.0054	neonectria_ditissima(1)
+fusarium_sacchari	184	184	0	0.0000	
+alternaria_oregonensis	173	173	0	0.0000	
+penicillium_robsamsonii	144	144	0	0.0000	
+penicillium_nalgiovense	129	127	2	0.0155	penicillium_olsonii(1);penicillium_italicum(1)
+alternaria_arborescens	109	109	0	0.0000	
+penicillium_alfredii	91	91	0	0.0000	
+penicillium_verhagenii	82	82	0	0.0000	
+neonectria_ditissima	62	62	0	0.0000	
+penicillium_malachiteum	60	60	0	0.0000	
+bipolaris_zeicola	60	60	0	0.0000	
+fusarium_proliferatum	50	49	1	0.0200	malassezia_vespertilionis(1);penicillium_nalgiovense(1);sporobolomyces_johnsonii(1)
+ascochyta_rabiei	48	48	0	0.0000	
+penicillium_longicatenatum	44	44	0	0.0000	
+penicillium_nordicum	43	43	0	0.0000	
+diaporthe_ilicicola	39	39	0	0.0000	
+fusarium_xylarioides	32	32	0	0.0000	
+puccinia_striiformis	31	31	0	0.0000	
+penicillium_angulare	28	28	0	0.0000	
+chaetomium_subaffine	26	26	0	0.0000	
+blumeria_hordei	25	25	0	0.0000	
+penicillium_freii	24	24	0	0.0000	
+penicillium_griseofulvum	18	18	0	0.0000	
+penicillium_capsulatum	18	18	0	0.0000	
+coprinopsis_marcescibilis	12	12	0	0.0000	
+sporobolomyces_johnsonii	12	12	0	0.0000	
+chaetomium_tenue	10	10	0	0.0000	
+puccinia_coronata	9	9	0	0.0000	
+penicillium_brasilianum	7	7	0	0.0000	
+penicillium_salamii	6	6	0	0.0000	
+malassezia_vespertilionis	5	5	0	0.0000	
+penicillium_olsonii	4	4	0	0.0000	
+fusarium_subglutinans	3	0	3	1.0000	ustilago_bromivora(3);ustilago_hordei(3);microdochium_nivale(3)
+bipolaris_sorokiniana	3	3	0	0.0000	
+ustilago_hordei	2	2	0	0.0000	
+cladosporium_sp_nu13	2	2	0	0.0000	
+alternaria_panax	2	2	0	0.0000	
+sarocladium_strictum	2	2	0	0.0000	
+penicillium_sp_ibt_18751x	2	2	0	0.0000	
+botrytis_porri	2	2	0	0.0000	
+didymella_pomorum	1	1	0	0.0000	
+fusarium_nematophilum	1	1	0	0.0000	
+penicillium_hispanicum	1	1	0	0.0000	
+fusarium_torreyae	1	1	0	0.0000	
+dissoconium_aciculare	1	1	0	0.0000	
+penicillium_concentricum	1	1	0	0.0000	
+puccinia_brachypodii	1	1	0	0.0000	
+botrytis_cinerea	1	1	0	0.0000	
+fusarium_nodosum	1	0	1	1.0000	penicillium_nucicola(1);penicillium_frequentans(1);epicoccum_nigrum(1)
+ustilago_bromivora	1	1	0	0.0000	
+penicillium_citrinum	1	1	0	0.0000	
+puccinia_sorghi	1	1	0	0.0000	
+blumeria_graminis	1	0	1	1.0000	cladosporium_cladosporioides(1);penicillium_canescens(1)
+penicillium_steckii	1	1	0	0.0000	
+dactylonectria_estremocensis	1	1	0	0.0000	
+alternaria_gaisen	1	1	0	0.0000	
+tilletiopsis_washingtonensis	1	1	0	0.0000	
+aureobasidium_uvarum	1	0	1	1.0000	penicillium_polonicum(1);penicillium_sp_dv_2018c(1)
+aureobasidium_subglaciale	1	1	0	0.0000	
+fusarium_vorosii	1	1	0	0.0000	
+rhodotorula_babjevae	1	1	0	0.0000	
+cladosporium_inversicolor	1	1	0	0.0000	
+didymella_pinodella	1	1	0	0.0000	
+fusarium_sarcochroum	1	1	0	0.0000	
+sporobolomyces_koalae	1	1	0	0.0000	
+didymella_sp_imi_355093	1	1	0	0.0000	
+malassezia_obtusa	1	0	1	1.0000	cladosporium_inversicolor(1)
+sporobolomyces_blumeae	1	1	0	0.0000	
+alternaria_sp_rs040	1	1	0	0.0000	
+puccinia_hordei	1	1	0	0.0000	

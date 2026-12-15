@@ -1,0 +1,168 @@
+species	unique_low_k	held	flipped	flipped_share	flipped_to
+puccinia_striiformis	11122706	11122651	55	0.0000	puccinia_brachypodii(10);puccinia_coronata(7);puccinia_graminis(5)
+puccinia_brachypodii	12596	12502	94	0.0075	pyrenophora_tritici_repentis(46);curvularia_spicifera(34);triticum_aestivum(22)
+puccinia_coronata	11906	11901	5	0.0004	ascochyta_rabiei(3);puccinia_graminis(2)
+rhodotorula_graminis	10932	10932	0	0.0000	
+puccinia_graminis	6738	6703	35	0.0052	puccinia_brachypodii(27);fusarium_inflexum(4);fusarium_oxysporum(4)
+puccinia_hordei	5123	5112	11	0.0021	pyrenophora_tritici_repentis(5);curvularia_hawaiiensis(2);sporobolomyces_carnicolor(2)
+triticum_aestivum	5116	5065	51	0.0100	curvularia_spicifera(38);pyrenophora_tritici_repentis(16);curvularia_hawaiiensis(14)
+filobasidium_floriforme	4565	4539	26	0.0057	penicillium_desertorum(25);penicillium_malachiteum(4);cadophora_sp_dse1049(1)
+wallemia_mellicola	3978	3977	1	0.0003	penicillium_desertorum(1)
+diaporthe_vaccinii	2814	2813	1	0.0004	penicillium_desertorum(1)
+botrytis_fragariae	2265	2265	0	0.0000	
+rhynchosporium_secalis	1513	1511	2	0.0013	curvularia_spicifera(1);penicillium_ucsense(1)
+penicillium_cosmopolitanum	1162	1162	0	0.0000	
+sporobolomyces_phaffii	1100	1086	14	0.0127	sporobolomyces_carnicolor(5);curvularia_spicifera(4);curvularia_hawaiiensis(3)
+cadophora_sp_mpi_sdfr_at_0126	1071	1071	0	0.0000	
+puccinia_sorghi	990	979	11	0.0111	penicillium_nalgiovense(5);penicillium_thymicola(3);penicillium_nordicum(3)
+puccinia_triticina	980	980	0	0.0000	
+sporobolomyces_carnicolor	800	800	0	0.0000	
+ustilago_esculenta	745	745	0	0.0000	
+fusarium_gaditjirri	635	635	0	0.0000	
+penicillium_desertorum	606	592	14	0.0231	filobasidium_floriforme(13);penicillium_lagena(1)
+sporobolomyces_ruberrimus	589	580	9	0.0153	pyrenophora_tritici_repentis(4);sporobolomyces_carnicolor(3);aureobasidium_sp_exf_10727(1)
+cadophora_sp_dse1049	456	453	3	0.0066	penicillium_desertorum(3)
+fusarium_nygamai	422	422	0	0.0000	
+sporobolomyces_koalae	286	285	1	0.0035	bipolaris_bicolor(1)
+sporobolomyces_salmoneus	281	280	1	0.0036	curvularia_spicifera(1)
+alternaria_alternata	272	272	0	0.0000	
+bipolaris_gigantea	239	237	2	0.0084	curvularia_hawaiiensis(2)
+plenodomus_lingam	234	231	3	0.0128	sporobolomyces_carnicolor(2);sporobolomyces_blumeae(1);bipolaris_victoriae(1)
+epicoccum_sorghinum	173	173	0	0.0000	
+penicillium_malachiteum	168	163	5	0.0298	penicillium_desertorum(5);filobasidium_floriforme(3)
+penicillium_taxi	146	146	0	0.0000	
+sporobolomyces_roseus	145	145	0	0.0000	
+penicillium_italicum	141	42	99	0.7021	penicillium_thymicola(60);penicillium_nalgiovense(54);penicillium_olsonii(22)
+penicillium_subrubescens	139	139	0	0.0000	
+diaporthe_sp_pmi_573	136	136	0	0.0000	
+ustilago_loliicola	135	134	1	0.0074	ustilago_tritici(1)
+pyrenophora_tritici_repentis	120	103	17	0.1417	curvularia_hawaiiensis(13);alternaria_dauci(3);curvularia_spicifera(2)
+curvularia_clavata	77	76	1	0.0130	penicillium_subrubescens(1)
+filobasidium_magnum	76	76	0	0.0000	
+curvularia_spicifera	72	32	40	0.5556	triticum_aestivum(36);alternaria_dauci(3);curvularia_hawaiiensis(2)
+penicillium_lagena	71	70	1	0.0141	penicillium_desertorum(1)
+ascochyta_rabiei	68	67	1	0.0147	ustilago_tritici(1);alternaria_solani(1);microdochium_majus(1)
+malassezia_restricta	54	54	0	0.0000	
+penicillium_olsonii	52	52	0	0.0000	
+pseudozyma_hubeiensis	48	48	0	0.0000	
+plenodomus_tracheiphilus	45	44	1	0.0222	alternaria_panax(1);puccinia_striiformis(1)
+fusarium_anguioides	43	43	0	0.0000	
+penicillium_thymicola	43	30	13	0.3023	penicillium_nalgiovense(5);penicillium_italicum(5);puccinia_sorghi(3)
+fusarium_sp_nrrl_66182	40	40	0	0.0000	
+chaetomium_subaffine	40	40	0	0.0000	
+sporobolomyces_pararoseus	38	38	0	0.0000	
+oculimacula_yallundae	36	36	0	0.0000	
+fusarium_brachygibbosum	35	35	0	0.0000	
+coprinopsis_cinerea	33	33	0	0.0000	
+penicillium_nalgiovense	32	27	5	0.1562	penicillium_thymicola(4);penicillium_italicum(3);penicillium_nordicum(1)
+bipolaris_zeicola	32	32	0	0.0000	
+ustilago_trichophora	29	29	0	0.0000	
+fusarium_verticillioides	26	26	0	0.0000	
+curvularia_hawaiiensis	25	2	23	0.9200	pyrenophora_tritici_repentis(19);bipolaris_gigantea(5);curvularia_spicifera(2)
+pyrenophora_graminea	24	24	0	0.0000	
+neonectria_ditissima	23	23	0	0.0000	
+penicillium_ucsense	23	23	0	0.0000	
+penicillium_frequentans	22	22	0	0.0000	
+ustilago_hordei	21	21	0	0.0000	
+curvularia_papendorfii	19	17	2	0.1053	curvularia_spicifera(2)
+wallemia_hederae	18	18	0	0.0000	
+penicillium_salamii	13	13	0	0.0000	
+fusarium_sacchari	13	13	0	0.0000	
+sporobolomyces_blumeae	11	11	0	0.0000	
+fusarium_sp_vm40	10	10	0	0.0000	
+fusarium_nanum	10	10	0	0.0000	
+ustilago_nuda	9	8	1	0.1111	puccinia_striiformis(1)
+penicillium_sp_str_12	8	8	0	0.0000	
+coprinopsis_marcescibilis	8	8	0	0.0000	
+penicillium_nordicum	8	8	0	0.0000	
+bipolaris_victoriae	7	5	2	0.2857	curvularia_hawaiiensis(1);bipolaris_gigantea(1);alternaria_dauci(1)
+penicillium_arizonense	7	7	0	0.0000	
+penicillium_antarcticum	7	6	1	0.1429	cadophora_sp_dse1049(1)
+chaetomium_tenue	7	7	0	0.0000	
+alternaria_dauci	7	4	3	0.4286	pyrenophora_tritici_repentis(3);curvularia_spicifera(1);triticum_aestivum(1)
+fusarium_algeriense	7	7	0	0.0000	
+sarocladium_strictum	6	6	0	0.0000	
+botrytis_aclada	6	6	0	0.0000	
+alternaria_arborescens	6	6	0	0.0000	
+fusarium_beomiforme	6	6	0	0.0000	
+ustilago_sp_ug_2017b	6	5	1	0.1667	ustilago_tritici(1);penicillium_ucsense(1);ustilago_loliicola(1)
+fusarium_decemcellulare	5	5	0	0.0000	
+cladosporium_sp_nu13	5	5	0	0.0000	
+penicillium_roqueforti	5	5	0	0.0000	
+chaetomium_strumarium	5	5	0	0.0000	
+parastagonospora_avenae	5	3	2	0.4000	sporobolomyces_carnicolor(1);curvularia_spicifera(1);diaporthe_batatas(1)
+cladosporium_allicinum	4	4	0	0.0000	
+ustilago_bromivora	4	3	1	0.2500	ustilago_tritici(1);rhynchosporium_graminicola(1)
+penicillium_freii	4	3	1	0.2500	penicillium_thymicola(1);penicillium_italicum(1);penicillium_nalgiovense(1)
+bipolaris_maydis	3	3	0	0.0000	
+fusarium_hostae	3	3	0	0.0000	
+cladosporium_cladosporioides	3	3	0	0.0000	
+fusarium_sambucinum	3	3	0	0.0000	
+cladosporium_sphaerospermum	3	3	0	0.0000	
+botrytis_paeoniae	3	3	0	0.0000	
+penicillium_brasilianum	3	3	0	0.0000	
+penicillium_brevicompactum	3	3	0	0.0000	
+fusarium_zealandicum	3	3	0	0.0000	
+naganishia_albida	3	3	0	0.0000	
+penicillium_griseofulvum	2	2	0	0.0000	
+microdochium_bolleyi	2	2	0	0.0000	
+cladosporium_halotolerans	2	2	0	0.0000	
+fusarium_proliferatum	2	2	0	0.0000	
+penicillium_longicatenatum	2	2	0	0.0000	
+naganishia_liquefaciens	2	1	1	0.5000	puccinia_brachypodii(1)
+fusarium_louisianense	2	2	0	0.0000	
+alternaria_consortialis	2	2	0	0.0000	
+diaporthe_ampelina	2	2	0	0.0000	
+ramularia_collo_cygni	2	2	0	0.0000	
+fusarium_sarcochroum	2	2	0	0.0000	
+penicillium_egyptiacum	2	2	0	0.0000	
+alternaria_panax	2	0	2	1.0000	fusarium_musae(2);botrytis_byssoidea(1)
+fusarium_sp_mpi_sdfr_at_0072	2	2	0	0.0000	
+penicillium_occitanis_nom_inval	2	2	0	0.0000	
+dioszegia_hungarica	2	2	0	0.0000	
+fusarium_heterosporum	2	2	0	0.0000	
+didymella_exigua	2	2	0	0.0000	
+alternaria_chartarum	1	1	0	0.0000	
+penicillium_steckii	1	1	0	0.0000	
+coprinopsis_sp_mpi_puge_at_0042	1	1	0	0.0000	
+alternaria_oregonensis	1	1	0	0.0000	
+bipolaris_oryzae	1	1	0	0.0000	
+tilletiopsis_washingtonensis	1	1	0	0.0000	
+rhodotorula_babjevae	1	1	0	0.0000	
+dactylonectria_estremocensis	1	1	0	0.0000	
+aureobasidium_sp_exf_10727	1	1	0	0.0000	
+microdochium_trichocladiopsis	1	0	1	1.0000	ustilago_hordei(1);plenodomus_biglobosus(1);alternaria_panax(1)
+diaporthe_amygdali	1	1	0	0.0000	
+fusarium_dimerum	1	1	0	0.0000	
+bipolaris_bicolor	1	1	0	0.0000	
+fusarium_napiforme	1	1	0	0.0000	
+sporobolomyces_johnsonii	1	0	1	1.0000	pyrenophora_tritici_repentis(1)
+chaetomium_globosum	1	1	0	0.0000	
+fusarium_anthophilum	1	1	0	0.0000	
+zymoseptoria_brevis	1	1	0	0.0000	
+ustilago_sp_ug_2017a	1	0	1	1.0000	ustilago_trichophora(1);chaetomium_fimeti(1);puccinia_coronata(1)
+penicillium_corylophilum	1	1	0	0.0000	
+penicillium_vulpinum	1	1	0	0.0000	
+fusarium_sp_lhs14_1	1	0	1	1.0000	fusarium_vanettenii(1)
+botrytis_byssoidea	1	1	0	0.0000	
+fusarium_acutatum	1	1	0	0.0000	
+meyerozyma_sp_ja9	1	1	0	0.0000	
+penicillium_simplicissimum	1	1	0	0.0000	
+microdochium_majus	1	0	1	1.0000	sporobolomyces_blumeae(1);penicillium_canariense(1);tilletiopsis_washingtonensis(1)
+akanthomyces_muscarius	1	1	0	0.0000	
+cladosporium_oxysporum	1	1	0	0.0000	
+botrytis_deweyae	1	1	0	0.0000	
+penicillium_hetheringtonii	1	1	0	0.0000	
+cladosporium_inversicolor	1	1	0	0.0000	
+fusarium_torulosum	1	1	0	0.0000	
+fusarium_sp_nrrl_25303	1	1	0	0.0000	
+alternaria_gaisen	1	1	0	0.0000	
+chaetomium_olivicolor	1	1	0	0.0000	
+bipolaris_sorokiniana	1	1	0	0.0000	
+fusarium_austroafricanum	1	1	0	0.0000	
+curvularia_eragrostidis	1	1	0	0.0000	
+fusarium_sp_ph1	1	1	0	0.0000	
+neonectria_candida	1	1	0	0.0000	
+aureobasidium_musti	1	1	0	0.0000	
+fusarium_oxysporum	1	0	1	1.0000	fusarium_inflexum(1)
+fusarium_coicis	1	1	0	0.0000	

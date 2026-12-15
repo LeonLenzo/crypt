@@ -70,6 +70,14 @@ def main():
         for row in rd(table):
             unique[row["run"]][row["species"]] = int(row["unique"])
 
+    # The host is in BOTH tables and belongs in neither comparison: 03_classify ranks it rather
+    # than calling it against the abundance floors, so scoring it as "unreported" would say the
+    # screen missed the plant in a wheat library. It is dropped from both sides, not one, which
+    # the first version got wrong: filtering only the called side made T. aestivum the largest
+    # unreported species in every run.
+    host = slug("Triticum aestivum")
+    for run in unique:
+        unique[run].pop(host, None)
     called = defaultdict(dict)
     for row in rd(C.DETECTIONS):
         if row["arm"] == C.ARM and row["run"] in unique and row["taxon_class"] != "host":

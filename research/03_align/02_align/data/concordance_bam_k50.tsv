@@ -1,0 +1,143 @@
+run	species	called	coverage	taxon_class	unique_reads	verdict
+ERR12013043	alternaria_alternata	no			18407	unreported
+ERR12013043	alternaria_arbusti	yes	0.0365366	resident	657	unsupported
+ERR12013043	alternaria_burnsii	no			1113	unreported
+ERR12013043	alternaria_conjuncta	yes	0.067811	resident	1038	confirmed
+ERR12013043	alternaria_dauci	no			1353	unreported
+ERR12013043	alternaria_ethzedia	yes	0.069872	resident	1668	confirmed
+ERR12013043	alternaria_hordeiaustralica	yes	0.0622534	resident	994	unsupported
+ERR12013043	alternaria_incomplexa	yes	0.0373306	resident	484	unsupported
+ERR12013043	alternaria_infectoria	yes	0.0742566	resident	1498	confirmed
+ERR12013043	alternaria_metachromatica	yes	0.05652	resident	849	unsupported
+ERR12013043	alternaria_novae_zelandiae	yes	0.0666877	resident	1112	confirmed
+ERR12013043	alternaria_oregonensis	no			2666	unreported
+ERR12013043	alternaria_rosae	no			1469	unreported
+ERR12013043	alternaria_sp_ai002ny15	yes	0.0724791	resident	1003	confirmed
+ERR12013043	alternaria_sp_bmp_0032	yes	0.0655999	resident	879	unsupported
+ERR12013043	alternaria_sp_bmp_2799	yes	0.0648943	resident	928	unsupported
+ERR12013043	alternaria_sp_mg1	no			1869	unreported
+ERR12013043	alternaria_triticimaculans	yes	0.0703106	resident	1058	confirmed
+ERR12013043	alternaria_triticina	no			1433	unreported
+ERR12013043	alternaria_ventricosa	yes	0.026333	resident	779	unsupported
+ERR12013043	alternaria_viburni	yes	0.0839742	resident	1832	confirmed
+ERR12013043	ascochyta_lentis	no			2511	unreported
+ERR12013043	ascochyta_rabiei	no			5050	unreported
+ERR12013043	bipolaris_sorokiniana	no			5837	unreported
+ERR12013043	bipolaris_zeicola	no			5381	unreported
+ERR12013043	blumeria_hordei	no			1214	unreported
+ERR12013043	botrytis_fragariae	no			21149	unreported
+ERR12013043	cadophora_sp_dse1049	no			20512	unreported
+ERR12013043	chaetomium_globosum	no			1591	unreported
+ERR12013043	cladosporium_allicinum	yes	0.0981513	resident	26607	confirmed
+ERR12013043	diaporthe_ilicicola	no			2613	unreported
+ERR12013043	diaporthe_sp_pmi_573	no			11220	unreported
+ERR12013043	diaporthe_vaccinii	no			60383	unreported
+ERR12013043	didymella_exigua	no			6287	unreported
+ERR12013043	dioszegia_hungarica	yes	0.0716772	resident	11172	confirmed
+ERR12013043	filobasidium_floriforme	no			55784	unreported
+ERR12013043	fusarium_proliferatum	no			25652	unreported
+ERR12013043	fusarium_xylarioides	no			1566	unreported
+ERR12013043	microdochium_majus	yes	0.225804	resident	25451	confirmed
+ERR12013043	microdochium_nivale	yes	0.348985	wheat_pathogen	69541	confirmed
+ERR12013043	parastagonospora_nodorum	yes	0.0998755	wheat_pathogen	15572	confirmed
+ERR12013043	penicillium_alfredii	no			15858	unreported
+ERR12013043	penicillium_concentricum	no			21488	unreported
+ERR12013043	penicillium_cosmopolitanum	no			2385	unreported
+ERR12013043	penicillium_desertorum	no			8397	unreported
+ERR12013043	penicillium_italicum	no			2247	unreported
+ERR12013043	penicillium_lagena	no			2640	unreported
+ERR12013043	penicillium_robsamsonii	no			31024	unreported
+ERR12013043	penicillium_taxi	no			7382	unreported
+ERR12013043	plenodomus_lingam	no			1330	unreported
+ERR12013043	plenodomus_tracheiphilus	no			4324	unreported
+ERR12013043	puccinia_graminis	yes	0.180922	wheat_pathogen	371654	confirmed
+ERR12013043	puccinia_striiformis	no			1616	unreported
+ERR12013043	pyrenophora_seminiperda	no			3312	unreported
+ERR12013043	rhodotorula_graminis	no			4147	unreported
+ERR12013043	sporobolomyces_roseus	yes	0.0402598	resident	8831	confirmed
+ERR12013043	stemphylium_lycopersici	no			1501	unreported
+ERR12013043	triticum_aestivum	no			8572	unreported
+ERR12013043	wallemia_mellicola	no			1340	unreported
+ERR12013043	zymoseptoria_brevis	yes	0.0217795	resident	22940	confirmed
+ERR12013043	zymoseptoria_tritici	yes	0.597709	wheat_pathogen	307947	confirmed
+ERR15005445	alternaria_triticimaculans	yes	0.0243363	resident	113	unsupported
+ERR15005445	ascochyta_rabiei	no			3594	unreported
+ERR15005445	botrytis_fragariae	no			44072	unreported
+ERR15005445	cadophora_sp_dse1049	no			1847	unreported
+ERR15005445	cladosporium_allicinum	yes	0.0230265	resident	8568	confirmed
+ERR15005445	diaporthe_sp_pmi_573	no			1345	unreported
+ERR15005445	diaporthe_vaccinii	no			2599	unreported
+ERR15005445	dioszegia_hungarica	yes	0.0963246	resident	19811	confirmed
+ERR15005445	filobasidium_floriforme	no			53159	unreported
+ERR15005445	fusarium_proliferatum	no			14976	unreported
+ERR15005445	parastagonospora_nodorum	yes	0.110035	wheat_pathogen	19694	confirmed
+ERR15005445	penicillium_cosmopolitanum	no			7724	unreported
+ERR15005445	penicillium_italicum	no			9363	unreported
+ERR15005445	penicillium_lagena	no			10110	unreported
+ERR15005445	penicillium_robsamsonii	no			1232	unreported
+ERR15005445	penicillium_taxi	no			1832	unreported
+ERR15005445	puccinia_brachypodii	no			4307	unreported
+ERR15005445	puccinia_coronata	no			1918	unreported
+ERR15005445	puccinia_graminis	yes	0.355788	wheat_pathogen	1072504	confirmed
+ERR15005445	puccinia_hordei	no			2621	unreported
+ERR15005445	puccinia_striiformis	yes	0.40358	wheat_pathogen	2208126	confirmed
+ERR15005445	puccinia_triticina	yes	0.262572	wheat_pathogen	240612	confirmed
+ERR15005445	pyrenophora_tritici_repentis	yes	0.0596858	wheat_pathogen	4826	confirmed
+ERR15005445	ramularia_collo_cygni	no			1684	unreported
+ERR15005445	rhodotorula_graminis	no			18758	unreported
+ERR15005445	sporobolomyces_roseus	yes	0.152422	resident	68241	confirmed
+ERR15005445	triticum_aestivum	no			3593707	unreported
+ERR15005445	zymoseptoria_brevis	no			1915	unreported
+ERR15005445	zymoseptoria_tritici	yes	0.179827	wheat_pathogen	27682	confirmed
+ERR1607743	botrytis_fragariae	no			2853	unreported
+ERR1607743	cladosporium_cladosporioides	yes	0.141636	resident	8711	confirmed
+ERR1607743	cladosporium_inversicolor	yes	0.0287273	resident	10457	confirmed
+ERR1607743	cladosporium_pseudocladosporioides	no			1024	unreported
+ERR1607743	cladosporium_sp_nu13	no			1330	unreported
+ERR1607743	diaporthe_vaccinii	no			7424	unreported
+ERR1607743	filobasidium_floriforme	no			20431	unreported
+ERR1607743	fusarium_sp_ph1	no			1114	unreported
+ERR1607743	penicillium_cosmopolitanum	no			3433	unreported
+ERR1607743	penicillium_lagena	no			1334	unreported
+ERR1607743	penicillium_taxi	no			1168	unreported
+ERR1607743	puccinia_brachypodii	no			20249	unreported
+ERR1607743	puccinia_coronata	no			29962	unreported
+ERR1607743	puccinia_graminis	no			16266	unreported
+ERR1607743	puccinia_hordei	no			4705	unreported
+ERR1607743	puccinia_sorghi	no			1994	unreported
+ERR1607743	puccinia_striiformis	yes	0.526825	wheat_pathogen	11733678	confirmed
+ERR1607743	puccinia_triticina	no			7715	unreported
+ERR1607743	rhodotorula_graminis	no			17810	unreported
+ERR1607743	triticum_aestivum	no			5592643	unreported
+ERR1607743	wallemia_mellicola	no			7214	unreported
+SRR14239691	alternaria_alternata	no			11854	unreported
+SRR14239691	botrytis_fragariae	no			14153	unreported
+SRR14239691	cadophora_sp_dse1049	no			45248	unreported
+SRR14239691	diaporthe_sp_pmi_573	no			10795	unreported
+SRR14239691	diaporthe_vaccinii	no			19325	unreported
+SRR14239691	didymella_exigua	no			3939	unreported
+SRR14239691	filobasidium_floriforme	no			59253	unreported
+SRR14239691	penicillium_cosmopolitanum	no			11387	unreported
+SRR14239691	penicillium_lagena	no			38011	unreported
+SRR14239691	penicillium_taxi	no			24099	unreported
+SRR14239691	penicillium_thymicola	no			7166	unreported
+SRR14239691	puccinia_graminis	no			114702	unreported
+SRR14239691	rhodotorula_graminis	no			3959	unreported
+SRR14239691	stemphylium_lycopersici	no			14841	unreported
+SRR14239691	triticum_aestivum	no			4196417	unreported
+SRR14239691	wallemia_mellicola	no			2965	unreported
+SRR6043971	botrytis_fragariae	no			2265	unreported
+SRR6043971	cadophora_sp_mpi_sdfr_at_0126	no			1071	unreported
+SRR6043971	diaporthe_vaccinii	no			2814	unreported
+SRR6043971	filobasidium_floriforme	no			4566	unreported
+SRR6043971	penicillium_cosmopolitanum	no			1162	unreported
+SRR6043971	puccinia_brachypodii	no			12596	unreported
+SRR6043971	puccinia_coronata	no			11906	unreported
+SRR6043971	puccinia_graminis	no			6738	unreported
+SRR6043971	puccinia_hordei	no			5123	unreported
+SRR6043971	puccinia_striiformis	yes	0.422698	wheat_pathogen	11122725	confirmed
+SRR6043971	rhodotorula_graminis	no			10933	unreported
+SRR6043971	rhynchosporium_secalis	no			1513	unreported
+SRR6043971	sporobolomyces_phaffii	no			1100	unreported
+SRR6043971	triticum_aestivum	no			5116	unreported
+SRR6043971	wallemia_mellicola	no			3978	unreported

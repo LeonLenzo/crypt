@@ -12,7 +12,10 @@ Writes data/runs_<target>.tsv   run, BioProject, why, bases, layout, files
 The selection is a FILE rather than a flag so that it can be audited and re-run: a run list
 derived inside the aligner would be invisible the moment the thresholds moved.
 
-## THE TWO TARGETS ARE 03_classify's TWO OPEN QUESTIONS
+## THE TARGETS
+
+`ladder` is the four control-ladder runs the detection-space panels draw, for the method
+supplements. The other two are 03_classify's two open questions.
 
 `alternaria_clusters`: runs where three or more *Alternaria* species were called. The genus is
 the one that calls fourteen congeners within a few percent of each other, and the classifier
@@ -43,13 +46,15 @@ TIER_A_GENERA = ("Alternaria", "Stemphylium")
 
 
 def rd(path):
+    """Read a TSV, skipping the authored `#` comment block some input tables carry."""
     with open(path, newline="", encoding="utf-8") as fh:
-        yield from csv.DictReader(fh, delimiter="\t")
+        lines = [line for line in fh if not line.startswith("#")]
+    yield from csv.DictReader(lines, delimiter="\t")
 
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    ap.add_argument("--target", choices=("alternaria_clusters", "tier_a"),
+    ap.add_argument("--target", choices=("alternaria_clusters", "tier_a", "ladder"),
                     default="alternaria_clusters")
     args = ap.parse_args()
 
@@ -58,7 +63,16 @@ def main():
         if r["arm"] == C.ARM and r["taxon_class"] != "host":
             by_run[r["run"]][r["genus"]].append(r)
 
-    if args.target == "alternaria_clusters":
+    if args.target == "ladder":
+        # The control ladder the detection-space panels draw, read from the SAME authored file
+        # (03_classify/data/inputs/panel_runs.tsv) rather than re-chosen here. The method
+        # supplements then use the same four exemplars as the main figures, which is what lets
+        # a reader carry an intuition from one to the other, and it spans a spore library to an
+        # uninfected plant rather than resting on one field sample.
+        selected = {}
+        for r in rd(C.RELEASE / "03_classify/data/inputs/panel_runs.tsv"):
+            selected[r["run"]] = f"rung {r['rung']}: {r['label']}"
+    elif args.target == "alternaria_clusters":
         selected = {run: f"{len(g[CLUSTER_GENUS])} {CLUSTER_GENUS} species called"
                     for run, g in by_run.items()
                     if len(g.get(CLUSTER_GENUS, [])) >= MIN_CLUSTER}

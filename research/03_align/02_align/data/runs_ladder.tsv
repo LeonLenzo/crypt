@@ -1,0 +1,5 @@
+run	BioProject	why	bases	layout	files
+ERR15005445	PRJEB84390	rung 3: field sample	4816109100	PAIRED	ERR15005445_1.fastq.gz;ERR15005445_2.fastq.gz
+ERR1607743	PRJEB15280	rung 2: controlled infection	5540386714	PAIRED	ERR1607743_1.fastq.gz;ERR1607743_2.fastq.gz
+SRR14239691	PRJNA722004	rung 4: host only	1680987739	SINGLE	SRR14239691.fastq.gz
+SRR6043971	PRJNA396589	rung 1: pure fungal (spores)	3255076480	PAIRED	SRR6043971_1.fastq.gz;SRR6043971_2.fastq.gz

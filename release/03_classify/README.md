@@ -190,6 +190,16 @@ becomes a filesystem RPC. `classify.py` does not default it on; the SLURM script
 for either arm, against `db_v4`'s 80 GB, because the hash is 57.5 or 59.8 GB rather than 41 GB.
 A request sized for `db_v4` does not fit.
 
+**Archive the reports to Acacia as soon as an arm finishes**, with
+`scripts/slurm/archive_reports.slurm <arm>`. The reports live in `raw/` on scratch and are never
+copied down, which was a deliberate decision about repo size and an accidental one about
+durability: on 2026-12-02 all 3,120 of them were found gone, taken by the 21-day purge. Every
+published number survived, because the detections and the supplementary tables are tracked, but
+the evidence behind a detection did not, and re-deriving it costs a `db2` rebuild plus 310
+core-hours per arm. `tools/acacia_backup.sh` uploads one file per `cp` and then lists the bucket
+to prove the count, because `aws s3 cp --recursive` on this cluster creates directories, copies
+nothing, and exits 0.
+
 **Every step after classify.py also runs on Setonix**, because the reports are 1,560 files per
 arm on scratch and are never copied down. So `detections_<arm>.tsv`, `null_offhost_<arm>.tsv`
 and the supplementary tables are written there and reach the local clone through

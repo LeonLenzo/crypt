@@ -19,7 +19,14 @@ R=/scratch/pawsey1168/llenzo/crypt
 G=$R/02_classify/data/bronze/genomes
 DATASETS=/software/projects/pawsey1168/llenzo/bin/datasets
 mkdir -p "$G"
-LIST="${LIST:-data/rest125.tsv}"   # accession in column 1, one header line
+# LIST IS REQUIRED AND MUST BE PASSED WITH --export, because Setonix submits with
+# --export=NONE: `LIST=data/x.tsv sbatch ...` sets the variable in the SUBMITTING shell and the
+# job never sees it. On 2026-12-02 that silently re-fetched 64 accessions of the OLD list and
+# reported 64 x COMPLETED, because the default below used to be data/rest125.tsv. A default
+# that quietly processes the wrong worklist is worse than no default.
+#
+#   sbatch --export=LIST=data/missing_cds.tsv --array=1-64%20 research/predict/fetch125.slurm
+LIST="${LIST:?LIST is required; submit with --export=LIST=data/<worklist>.tsv}"
 row=$(tail -n +2 "$R/research/predict/$LIST" | sed -n "${SLURM_ARRAY_TASK_ID}p")
 [ -z "$row" ] && exit 0
 ACC=$(echo "$row" | cut -f1)

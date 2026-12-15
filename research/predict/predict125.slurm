@@ -37,7 +37,9 @@
 
 set -uo pipefail
 R=/scratch/pawsey1168/llenzo/crypt
-LIST="${LIST:-data/rest125.tsv}"
+# REQUIRED, and passed with --export: see fetch125.slurm. Setonix submits with --export=NONE,
+# so an inherited LIST is silently lost and a default would run the wrong worklist.
+LIST="${LIST:?LIST is required; submit with --export=LIST=data/<worklist>.tsv}"
 G=$R/02_classify/data/bronze/genomes
 OUT=$R/research/predict/data/predicted
 MODEL=fh1kg88z

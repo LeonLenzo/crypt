@@ -113,9 +113,15 @@ def main():
     # index was overwriting composition_pleosporaceae.tsv, which is how a table ends up
     # describing something other than its own name.
     OUT.mkdir(parents=True, exist_ok=True)
+    # THE RUN IS IN THE FILENAME, because four array tasks measuring four runs all wrote
+    # composition_genus_bam_k50.tsv and the last one won: three runs' tables were lost and only
+    # the logs kept their numbers. One author per file is the same rule the manifests run on.
     if args.bam:
-        stem = bams[0].parent.parent.name            # bam, bam_k50, ...
-        label = f"{bams[0].parent.parent.parent.name}_{stem}"
+        tag = bams[0].parent.parent.name             # bam, bam_k50, ...
+        index = bams[0].parent.parent.parent.name    # genus, pleosporaceae
+        runs = sorted({b.stem for b in bams})
+        suffix = runs[0] if len(runs) == 1 else f"{len(runs)}runs"
+        label = f"{index}_{tag}_{suffix}"
     else:
         label = args.label
     out = OUT / f"composition_{label}.tsv"

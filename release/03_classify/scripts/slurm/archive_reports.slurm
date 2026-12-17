@@ -25,7 +25,7 @@ set -euo pipefail
 
 ARM="${1:?usage: archive_reports.slurm <arm>, e.g. db2}"
 REPO="/scratch/pawsey1168/llenzo/crypt"
-SRC="release/03_classify/raw/reports/${ARM}"
+SRC="release/03_classify/data/raw/reports/${ARM}"
 
 cd "$REPO"
 test -d "$SRC" || { echo "no reports at $SRC; has the arm been classified?" >&2; exit 1; }

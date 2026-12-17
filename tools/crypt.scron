@@ -1,0 +1,45 @@
+# THE COMPLETE DEFINITION of llenzo's scheduled work on Setonix. Install with:
+#
+#   scrontab tools/crypt.scron        # from /scratch/pawsey1168/llenzo/crypt
+#   scrontab -l                       # what is installed right now
+#   scrontab -r                       # removes EVERYTHING
+#
+# scrontab REPLACES the whole crontab rather than appending, so there must be exactly one of
+# these files and it must carry every job. It superseded
+# release/01_cohort/scripts/slurm/freshen_reads.scron on 2026-12-17, which declared itself the
+# complete definition while defining one job of two: the name and the location both said
+# "reads" after the scheduled work had stopped being only about reads.
+#
+# Each entry carries its OWN #SCRON block. The options apply to the cron line that follows
+# them, so a shared block at the top would be a guess about accumulation semantics in the one
+# file where a wrong guess is invisible until a job runs with the wrong account.
+#
+# A scrontab job does NOT requeue if it fails; it simply runs again next period. Against a
+# 21-day purge window that is the margin these cadences are chosen for.
+
+# ── the cohort reads, 4.7 TiB. 06:00 Monday AWST, off the login peak. ────────────────────────
+#SCRON --account=pawsey1168
+#SCRON --partition=copy
+#SCRON --ntasks=1
+#SCRON --cpus-per-task=1
+#SCRON --mem=4G
+#SCRON --time=01:00:00
+#SCRON --job-name=freshen_reads
+#SCRON --output=/scratch/pawsey1168/llenzo/crypt/release/01_cohort/scripts/slurm/logs/freshen_cron_%j.out
+#SCRON --error=/scratch/pawsey1168/llenzo/crypt/release/01_cohort/scripts/slurm/logs/freshen_cron_%j.err
+0 6 * * 1 /scratch/pawsey1168/llenzo/crypt/release/01_cohort/scripts/slurm/freshen_reads.sh
+
+# ── everything else: the tracked tree, both indexes, the predicted CDS, the align work. ──────
+# TWICE weekly, Monday and Thursday, where the reads get once. Not because these files matter
+# more, but because the reads have never been lost and this set has been lost twice; a second
+# run a week costs a few thousand MDS operations and buys a third free miss.
+#SCRON --account=pawsey1168
+#SCRON --partition=copy
+#SCRON --ntasks=1
+#SCRON --cpus-per-task=1
+#SCRON --mem=4G
+#SCRON --time=01:00:00
+#SCRON --job-name=freshen_tree
+#SCRON --output=/scratch/pawsey1168/llenzo/crypt/release/01_cohort/scripts/slurm/logs/freshen_tree_%j.out
+#SCRON --error=/scratch/pawsey1168/llenzo/crypt/release/01_cohort/scripts/slurm/logs/freshen_tree_%j.err
+30 6 * * 1,4 /scratch/pawsey1168/llenzo/crypt/tools/freshen_tree.sh

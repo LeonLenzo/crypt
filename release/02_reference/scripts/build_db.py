@@ -4,6 +4,8 @@
     sbatch release/02_reference/scripts/slurm/build_db.slurm        # NAME=db1p
     python release/02_reference/scripts/build_db.py --name db1p \
         --tier db0_baseline,db1_congener --dry-run
+    python release/02_reference/scripts/build_db.py --name db2 --extra-only \
+        --extra-cds data/curation/extra_cds_db2.tsv       # on a RESTORED db1p library
 
 Reads  data/curation/build_plan.tsv        which assemblies, which tier, which taxid
        data/raw/cds_fetch_manifest.tsv     what the fungal fetch actually landed
@@ -209,6 +211,20 @@ def plan_rows(tiers, extra):
                 missing.append((r["accession"], tier, f"no CDS at {src}"))
             continue
         rows.append((r["accession"], int(taxid), src, r.get("organism_name", "")))
+    erows, emissing = extra_rows(extra)
+    rows.extend(erows)
+    missing.extend(emissing)
+    return rows, missing, excluded
+
+
+def extra_rows(extra):
+    """The --extra-cds table alone, as (accession, taxid, source_path, label).
+
+    Split out of plan_rows so --extra-only can resolve the extras without touching the plan,
+    which is what rebuilding db2 on a restored db1p library needs: the plan's 5,302 CDS are
+    already IN that library, and re-resolving them would fail on every one the purge took.
+    """
+    rows, missing = [], []
     for acc, taxid, path in extra:
         # The extra-cds table carries REPO-RELATIVE paths, so one table describes the same
         # files on both machines. An absolute path is still honoured, because the first
@@ -220,7 +236,7 @@ def plan_rows(tiers, extra):
             missing.append((acc, "extra", f"no CDS at {p}"))
             continue
         rows.append((acc, int(taxid), p, "(predicted)"))
-    return rows, missing, excluded
+    return rows, missing
 
 
 def read_extra(path):
@@ -351,6 +367,9 @@ def main():
     ap.add_argument("--build-only", action="store_true",
                     help="skip the library pass: taxonomy, --build and inspect on an existing "
                          "library, for resuming a build that died in --build")
+    ap.add_argument("--extra-only", action="store_true",
+                    help="add ONLY --extra-cds to an existing library, then build: db2 on top "
+                         "of a restored db1p library, whose plan rows are already in it")
     args = ap.parse_args()
 
     tiers = {t.strip() for t in args.tier.split(",") if t.strip()}
@@ -359,8 +378,23 @@ def main():
     stage = db_dir / ".staging"
     inspect_out = OUTPUTS / f"db_inspect_{args.name}.tsv"
 
+    if args.extra_only and args.build_only:
+        sys.exit("--extra-only and --build-only are exclusive: one adds the extras, the other "
+                 "adds nothing")
+    if args.extra_only and not args.extra_cds:
+        sys.exit("--extra-only needs --extra-cds; there is nothing else for it to add")
+
     if not args.build_only:
-        rows, missing, excluded = plan_rows(tiers, read_extra(args.extra_cds))
+        if args.extra_only:
+            rows, missing = extra_rows(read_extra(args.extra_cds))
+            excluded = []
+            lib = db_dir / "library"
+            if not any(lib.rglob("*.fna")):
+                sys.exit(f"--extra-only found no library at {lib}. It extends an existing "
+                         "library rather than creating one; restore it first "
+                         "(release/02_reference/scripts/slurm/restore_db2_library.slurm).")
+        else:
+            rows, missing, excluded = plan_rows(tiers, read_extra(args.extra_cds))
         if excluded:
             path = db_dir / "excluded_no_cds.tsv"
             with atomic_write(path) as fh:
@@ -385,14 +419,19 @@ def main():
                      "denominator wrong in an unrecorded direction. Run the fetch step for "
                      "the tier and resubmit.")
 
-        by_tier = Counter()
-        for r in rd(PLAN):
-            if r["db_tier"] == HOST_TIER or r["db_tier"] in tiers:
-                by_tier[r["db_tier"]] += 1
         print(f"{args.name}: {len(rows):,} CDS files, "
               f"{len({t for _, t, _, _ in rows}):,} distinct taxids")
-        for tier in sorted(by_tier):
-            print(f"  {tier:16s} {by_tier[tier]:>6,}")
+        if args.extra_only:
+            lib_n = sum(1 for _ in (db_dir / "library").rglob("*.fna"))
+            print(f"  --extra-only: ADDED TO an existing library of {lib_n:,} sequences, "
+                  "whose plan rows are not re-resolved and not re-counted here")
+        else:
+            by_tier = Counter()
+            for r in rd(PLAN):
+                if r["db_tier"] == HOST_TIER or r["db_tier"] in tiers:
+                    by_tier[r["db_tier"]] += 1
+            for tier in sorted(by_tier):
+                print(f"  {tier:16s} {by_tier[tier]:>6,}")
         print(f"  index -> {db_dir}")
 
         tags = Counter()

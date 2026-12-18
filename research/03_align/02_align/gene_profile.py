@@ -84,6 +84,9 @@ def main():
     ap.add_argument("--top", type=int,
                     help="profile the N busiest (species, gene) pairs in this run's census "
                          "instead of one named gene, in the SAME pass over the BAM")
+    ap.add_argument("--exclude", action="append", default=[],
+                    help="species slug to leave out of --top ranking; the host otherwise fills "
+                         "it, having 52 genes above 10,000 reads where the fungi have 11")
     ap.add_argument("--index", default="genus")
     args = ap.parse_args()
     if not args.top and not (args.species and args.gene):
@@ -99,7 +102,8 @@ def main():
         if not census.exists():
             sys.exit(f"no census at {census} — run gene_census.py --bam {bam} first")
         rows = sorted((r for r in csv.DictReader(open(census, newline="", encoding="utf-8"),
-                                                 delimiter="\t")),
+                                                 delimiter="\t")
+                       if r["species"] not in set(args.exclude)),
                       key=lambda r: -int(r["reads"]))
         targets = [(r["species"], r["gene"]) for r in rows[:args.top]]
     else:
@@ -122,6 +126,7 @@ def main():
         sys.exit("none of the requested genes are in the index")
 
     depth = {t: [0] * (length_of[t] + 1) for t in tag_target}
+    depth_all = {t: [0] * (length_of[t] + 1) for t in tag_target}
     starts = defaultdict(lambda: defaultdict(int))
     reads_on = defaultdict(int)
     species_reads = defaultdict(int)
@@ -131,6 +136,18 @@ def main():
     current, hits = None, []
 
     def flush(records):
+        # EVERY read that touches a target transcript counts once in depth_all, whether or not
+        # it is species-unique. The difference between the two tracks is the uniqueness filter
+        # made visible: a dip present in unique depth and absent in all depth is a window this
+        # statistic removed, not a window the library failed to sequence.
+        seen_all = set()
+        for tag, pos, cigar in records:
+            if tag in tag_target and tag not in seen_all:
+                seen_all.add(tag)
+                span = ref_span(cigar) or 1
+                arr = depth_all[tag]
+                for i in range(pos, min(pos + span, len(arr))):
+                    arr[i] += 1
         species = {r[0].split("|", 1)[0] for r in records}
         if len(species) != 1:
             return
@@ -184,9 +201,11 @@ def main():
         out = DATA / f"profile_{sp}_{gene}_{run}.tsv"
         with open(out, "w", newline="", encoding="utf-8") as fh:
             w = csv.writer(fh, delimiter="\t", lineterminator="\n")
-            w.writerow(("species", "gene", "transcript", "position", "depth", "read_starts"))
+            w.writerow(("species", "gene", "transcript", "position", "depth", "depth_all",
+                        "read_starts"))
+            allarr = depth_all[tag][1:]
             for i, d in enumerate(arr, 1):
-                w.writerow((sp, gene, tag, i, d, starts[tag].get(i, 0)))
+                w.writerow((sp, gene, tag, i, d, allarr[i - 1], starts[tag].get(i, 0)))
     return 0
 
 

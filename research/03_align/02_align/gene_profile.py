@@ -79,47 +79,75 @@ def gini(values):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--bam", required=True)
-    ap.add_argument("--species", required=True, help="species slug, as in the tag")
-    ap.add_argument("--gene", required=True)
+    ap.add_argument("--species", help="species slug, as in the tag")
+    ap.add_argument("--gene")
+    ap.add_argument("--top", type=int,
+                    help="profile the N busiest (species, gene) pairs in this run's census "
+                         "instead of one named gene, in the SAME pass over the BAM")
     ap.add_argument("--index", default="genus")
     args = ap.parse_args()
+    if not args.top and not (args.species and args.gene):
+        sys.exit("pass --species with --gene, or --top N to take them from the census")
 
     bam = Path(args.bam)
+    run = bam.stem
+
+    # THE TARGETS. --top reads them off the census so the busiest piles are profiled without
+    # anybody naming them, which is the point: the sink that was noticed is not the only one.
+    if args.top:
+        census = DATA / f"census_genes_{run}.tsv"
+        if not census.exists():
+            sys.exit(f"no census at {census} — run gene_census.py --bam {bam} first")
+        rows = sorted((r for r in csv.DictReader(open(census, newline="", encoding="utf-8"),
+                                                 delimiter="\t")),
+                      key=lambda r: -int(r["reads"]))
+        targets = [(r["species"], r["gene"]) for r in rows[:args.top]]
+    else:
+        targets = [(args.species, args.gene)]
+
     transcripts = C.ALIGN_WORK / args.index / "transcripts.tsv"
-    targets, length_of = set(), {}
+    want = set(targets)
+    tag_target, length_of = {}, {}
     with open(transcripts, newline="", encoding="utf-8") as fh:
         for row in csv.DictReader(fh, delimiter="\t"):
-            if row["tag"].startswith(args.species + "|") and row["gene"] == args.gene:
-                targets.add(row["tag"])
+            sp = row["tag"].split("|", 1)[0]
+            key = (sp, row["gene"])
+            if key in want:
+                tag_target[row["tag"]] = key
                 length_of[row["tag"]] = int(row["length"])
-    if not targets:
-        sys.exit(f"no transcript of {args.gene} tagged {args.species} in {transcripts}")
+    missing = want - set(tag_target.values())
+    for sp, gene in sorted(missing):
+        print(f"  note: no transcript of {gene} tagged {sp}, skipped")
+    if not tag_target:
+        sys.exit("none of the requested genes are in the index")
 
-    depth = {t: [0] * (length_of[t] + 1) for t in targets}
-    starts = defaultdict(int)
-    reads_on_gene = 0
-    unique_reads = 0
+    depth = {t: [0] * (length_of[t] + 1) for t in tag_target}
+    starts = defaultdict(lambda: defaultdict(int))
+    reads_on = defaultdict(int)
+    species_reads = defaultdict(int)
 
     view = subprocess.Popen(["samtools", "view", str(bam)], stdout=subprocess.PIPE,
                             stderr=subprocess.DEVNULL, text=True, bufsize=1 << 20)
     current, hits = None, []
 
     def flush(records):
-        nonlocal reads_on_gene, unique_reads
         species = {r[0].split("|", 1)[0] for r in records}
-        if len(species) != 1 or next(iter(species)) != args.species:
+        if len(species) != 1:
             return
-        unique_reads += 1
+        sp = next(iter(species))
+        species_reads[sp] += 1
+        seen = set()
         for tag, pos, cigar in records:
-            if tag in targets:          # FIRST record on the gene, then stop: one read, one vote
-                span = ref_span(cigar) or 1
-                arr = depth[tag]
-                end = min(pos + span, len(arr))
-                for i in range(pos, end):
-                    arr[i] += 1
-                starts[pos] += 1
-                reads_on_gene += 1
-                return
+            key = tag_target.get(tag)
+            if key is None or key[0] != sp or key in seen:
+                continue
+            seen.add(key)                 # ONE READ, ONE VOTE per gene
+            span = ref_span(cigar) or 1
+            arr = depth[tag]
+            for i in range(pos, min(pos + span, len(arr))):
+                arr[i] += 1
+            starts[tag][pos] += 1
+            reads_on[key] += 1
 
     for line in view.stdout:
         f = line.rstrip("\n").split("\t")
@@ -134,36 +162,31 @@ def main():
     view.stdout.close()
     view.wait()
 
-    if not reads_on_gene:
-        print(f"{args.gene} in {bam.name}: no species-unique reads on this gene")
-        return 0
-
-    print(f"{args.species} {args.gene} in {bam.name}")
-    print(f"  species-unique reads on the gene  {reads_on_gene:,} "
-          f"of {unique_reads:,} for the species ({reads_on_gene / unique_reads:.1%})")
     DATA.mkdir(parents=True, exist_ok=True)
-    out = DATA / f"profile_{args.species}_{args.gene}_{bam.stem}.tsv"
-    with open(out, "w", newline="", encoding="utf-8") as fh:
-        w = csv.writer(fh, delimiter="\t", lineterminator="\n")
-        w.writerow(("transcript", "position", "depth", "read_starts"))
-        for tag in sorted(targets):
-            arr = depth[tag][1:]
-            n = len(arr)
-            covered = sum(1 for d in arr if d) / n
-            med = statistics.median(arr)
-            peak = max(arr)
-            peak_at = arr.index(peak) + 1
-            ordered = sorted(arr, reverse=True)
-            decile = sum(ordered[:max(1, n // 10)]) / max(sum(arr), 1)
-            print(f"  {tag.split('|')[-1]}  {n} bp")
-            print(f"    covered        {covered:.1%} of bases carry any read")
-            print(f"    gini           {gini(arr):.3f}   (0 flat, 1 all on one base)")
-            print(f"    top decile     {decile:.1%} of depth in the busiest 10% of positions")
-            print(f"    peak           {peak:,}x at base {peak_at}, median {med:,.0f}x"
-                  + (f", peak/median {peak / med:.1f}" if med else ""))
+    print(f"{run}: {len(tag_target):,} transcripts over {len(want):,} requested genes")
+    for tag, (sp, gene) in sorted(tag_target.items(), key=lambda kv: -reads_on[kv[1]]):
+        arr = depth[tag][1:]
+        n = len(arr)
+        total = sum(arr)
+        if not total:
+            continue
+        covered = sum(1 for d in arr if d) / n
+        med = statistics.median(arr)
+        peak = max(arr)
+        peak_at = arr.index(peak) + 1
+        ordered = sorted(arr, reverse=True)
+        decile = sum(ordered[:max(1, n // 10)]) / total
+        share = reads_on[(sp, gene)] / max(species_reads[sp], 1)
+        print(f"  {sp} {gene}  {n} bp, {reads_on[(sp, gene)]:,} reads "
+              f"({share:.1%} of the species)")
+        print(f"    covered {covered:.1%}  gini {gini(arr):.3f}  "
+              f"top decile {decile:.1%}  peak {peak:,}x at {peak_at}, median {med:,.0f}x")
+        out = DATA / f"profile_{sp}_{gene}_{run}.tsv"
+        with open(out, "w", newline="", encoding="utf-8") as fh:
+            w = csv.writer(fh, delimiter="\t", lineterminator="\n")
+            w.writerow(("species", "gene", "transcript", "position", "depth", "read_starts"))
             for i, d in enumerate(arr, 1):
-                w.writerow((tag, i, d, starts.get(i, 0) if len(targets) == 1 else ""))
-    print(f"  wrote {out.relative_to(C.ROOT)}")
+                w.writerow((sp, gene, tag, i, d, starts[tag].get(i, 0)))
     return 0
 
 

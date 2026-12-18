@@ -10,9 +10,11 @@
 # things that would otherwise explain a difference: 660 bp against 684, and 110,583 reads
 # against 131,850. What is left is the shape.
 #
-# DEPTH + 1 ON A LOG AXIS. The sink's median base carries ZERO reads, and a log scale drops
-# zeros silently, which would hide the thing worth seeing. Adding one keeps the trace
-# continuous and puts bare sequence on the floor of the panel where it belongs.
+# NATURAL Y, SHARED BETWEEN THE PANELS. A log axis was tried first and rejected: it lifts the
+# sink's 10-to-100-read background into visual parity with its own 110,000-read peak, which
+# flatters the artefact. On a linear axis the sink is what it is, a single spike over bare
+# sequence, and the host is a transcript covered end to end. The shared limit is what makes
+# the two readable against each other rather than each against itself.
 
 suppressPackageStartupMessages({library(ggplot2); library(dplyr); library(scales); library(patchwork)})
 
@@ -36,14 +38,14 @@ load_one <- function(sp, gene) {
 sk <- load_one(SPURIOUS[1], SPURIOUS[2])
 hs <- load_one(REAL[1], REAL[2])
 
-ymax <- max(sk$depth, hs$depth) + 1
+ymax <- max(sk$depth, hs$depth)
 
 panel <- function(d, title, colour) {
-  ggplot(d, aes(position, depth + 1)) +
+  ggplot(d, aes(position, depth)) +
     geom_area(fill = colour, alpha = 0.25) +
     geom_line(colour = colour, linewidth = 0.4) +
-    scale_y_log10(limits = c(1, ymax), labels = label_log(),
-                  expand = expansion(mult = c(0, 0.02))) +
+    scale_y_continuous(limits = c(0, ymax), labels = label_number(scale_cut = cut_short_scale()),
+                       expand = expansion(mult = c(0, 0.02))) +
     scale_x_continuous(expand = expansion(mult = c(0.01, 0.01))) +
     labs(title = title, x = NULL, y = NULL) +
     theme_minimal(base_size = 9) +
